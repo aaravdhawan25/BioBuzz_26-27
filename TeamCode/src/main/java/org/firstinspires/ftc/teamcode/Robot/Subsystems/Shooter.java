@@ -108,6 +108,7 @@ public class Shooter implements Subsystem {
         return Math.abs(targetRPM - getCurrentRPM()) <= 100 && getShooterState() != ShooterStates.OFF;
     }
 
+//    public void setCompressionControl(double pos){
 //        compressionControl.setPosition(pos);
 //    }
 
