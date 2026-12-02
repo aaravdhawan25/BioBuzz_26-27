@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.Utils.Constants.BlockerConstants;
 
 public class Blocker implements Subsystem {
     Servo blockerServo;
-    BlockerState state;
+    BlockerState state = BlockerState.CLOSED;
 
     public Blocker(Servo blockerServo){
         this.blockerServo = blockerServo;

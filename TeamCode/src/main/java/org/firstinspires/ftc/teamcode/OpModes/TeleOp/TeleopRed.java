@@ -23,11 +23,11 @@ import org.firstinspires.ftc.teamcode.Robot.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Turret;
 
-@TeleOp(name = "TeleOp Blue")
+@TeleOp(name = "TeleOp Red")
 public class TeleopRed extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
-        Robot robot = new Robot(hardwareMap, telemetry, "BLUE", false);
+        Robot robot = new Robot(hardwareMap, telemetry, "RED", false);
         GamepadEx gp1 = new GamepadEx(gamepad1);
         GamepadEx gp2 = new GamepadEx(gamepad2);
 
@@ -52,7 +52,7 @@ public class TeleopRed extends LinearOpMode {
 
         gp2.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
                 new ParallelCommandGroup(
-                        new ShooterCommand(robot, Shooter.ShooterStates.ON),
+                        new ShooterCommand(robot, Shooter.ShooterStates.NORMAL),
                         new TransferCommand(robot)
                 )
         );
@@ -86,10 +86,6 @@ public class TeleopRed extends LinearOpMode {
                 new TurretCommand(robot, Turret.TurretState.FORWARD),
                 new IntakeCommand(robot, Intake.RampStates.RETRACTED)
         );
-
-        while (opModeInInit()){
-
-        }
 
         waitForStart();
 

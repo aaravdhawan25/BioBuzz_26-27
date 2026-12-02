@@ -21,15 +21,15 @@ public class Shooter implements Subsystem {
 
     DcMotorEx shooterMotor, shooterMotor2;
     RevColorSensorV3 sensorV3;
-    Servo compressionControl, linearServo;
-    ShooterStates shooterStates;
+    Servo linearServo;
+    ShooterStates shooterStates = ShooterStates.OFF;
+    public static CompressionStates compressionStates = CompressionStates.POLLEN;
 
-    public static CompressionStates compressionStates;
+    private double targetRPM = 0;
     PIDFController shooterPIDController;
-    public Shooter(DcMotorEx shooterMotor, DcMotorEx shooterMotor2, Servo compressionControl, Servo linearServo, RevColorSensorV3 sensorV3){
+    public Shooter(DcMotorEx shooterMotor, DcMotorEx shooterMotor2, Servo linearServo, RevColorSensorV3 sensorV3){
         this.shooterMotor = shooterMotor;
         this.shooterMotor2 = shooterMotor2;
-        this.compressionControl = compressionControl;
         this.linearServo = linearServo;
         this.sensorV3 = sensorV3;
         this.shooterPIDController = new PIDFController(kP, kI, kD, kF);
@@ -57,10 +57,10 @@ public class Shooter implements Subsystem {
             case ON:
                 break;
             case MATH_NECTAR:
-                calculateRPMNectar(Robot.getDistanceFromGoal(Robot.currentPose));
+//                calculateRPMNectar(Robot.getDistanceFromGoal(Robot.currentPose));
                 break;
             case MATH_POLLEN:
-                calculateRPMPollen(Robot.getDistanceFromGoal(Robot.currentPose));
+//                calculateRPMPollen(Robot.getDistanceFromGoal(Robot.currentPose));
                 break;
 
 
@@ -70,33 +70,33 @@ public class Shooter implements Subsystem {
 
     }
 
-    public void setState(CompressionStates state){
-        this.compressionStates = state;
-
-        switch (state){
-            case NECTAR:
-                setCompressionControl(ShooterConstants.nectarPose);
-                setLinearShooterPosition(ShooterConstants.slidesNectarServoPOS);
-                if (getShooterState() != ShooterStates.OFF && getShooterState()!= ShooterStates.NORMAL){
-                    setState(ShooterStates.MATH_NECTAR);
-                }
-                break;
-
-            case POLLEN:
-                setCompressionControl(ShooterConstants.pollenPose);
-                setLinearShooterPosition(ShooterConstants.slidesPollenServoPOS);
-                if (getShooterState() != ShooterStates.OFF && getShooterState()!= ShooterStates.NORMAL){
-                    setState(ShooterStates.MATH_POLLEN);
-                }
-                break;
-
-        }
-
-    }
+//    public void setState(CompressionStates state){
+//        this.compressionStates = state;
+//
+//        switch (state){
+//            case NECTAR:
+//                setCompressionControl(ShooterConstants.nectarPose);
+//                setLinearShooterPosition(ShooterConstants.slidesNectarServoPOS);
+//                if (getShooterState() != ShooterStates.OFF && getShooterState()!= ShooterStates.NORMAL){
+//                    setState(ShooterStates.MATH_NECTAR);
+//                }
+//                break;
+//
+//            case POLLEN:
+//                setCompressionControl(ShooterConstants.pollenPose);
+//                setLinearShooterPosition(ShooterConstants.slidesPollenServoPOS);
+//                if (getShooterState() != ShooterStates.OFF && getShooterState()!= ShooterStates.NORMAL){
+//                    setState(ShooterStates.MATH_POLLEN);
+//                }
+//                break;
+//
+//        }
+//
+//    }
 
     @Override
     public void periodic(){
-        classifyBall();
+//        classifyBall();
         setState(shooterStates);
     }
 
@@ -105,61 +105,62 @@ public class Shooter implements Subsystem {
     }
 
     public boolean atTargetSpeed(){
-        return shooterPIDController.getPositionError() <= 100 && getShooterState() != ShooterStates.OFF;
+        return Math.abs(targetRPM - getCurrentRPM()) <= 100 && getShooterState() != ShooterStates.OFF;
     }
 
-    public void setCompressionControl(double pos){
-        compressionControl.setPosition(pos);
-    }
+//        compressionControl.setPosition(pos);
+//    }
 
     public void setLinearShooterPosition(double pos){
         linearServo.setPosition(pos);
     }
 
-    public void classifyBall() {
-        CompressionStates lastState = getCompressionState();
-        int r = sensorV3.red(), g = sensorV3.green(), b = sensorV3.blue();
-        double total = r + g + b;
-
-        double rf = r / total, gf = g / total, bf = b / total;
-
-        if(total < V3Constants.totalRGB){
-            setState(lastState);
-        }
-
-        if (rf > V3Constants.redFractionPollen && gf > V3Constants.greenFractionPollen){
-            setState(CompressionStates.POLLEN);
-        }
-        if (rf > V3Constants.redFractionNectar || bf > V3Constants.blueFractionNectar) {
-            setState(CompressionStates.NECTAR);
-        }
-
-    }
-    public double calculateRPMNectar(double distance){
-        return -0.105746 * Math.pow(distance, 2) +32.33112*distance +1558.21332;
-    }
-
-    public double calculateRPMPollen(double distance){
-        return -0.105746 * Math.pow(distance, 2) +32.33112*distance +1558.21332;
-    }
+//    public void classifyBall() {
+//        CompressionStates lastState = getCompressionState();
+//        int r = sensorV3.red(), g = sensorV3.green(), b = sensorV3.blue();
+//        double total = r + g + b;
+//
+//        double rf = r / total, gf = g / total, bf = b / total;
+//
+//        if(total < V3Constants.totalRGB){
+//            setState(lastState);
+//        }
+//
+//        if (rf > V3Constants.redFractionPollen && gf > V3Constants.greenFractionPollen){
+//            setState(CompressionStates.POLLEN);
+//        }
+//        if (rf > V3Constants.redFractionNectar || bf > V3Constants.blueFractionNectar) {
+//            setState(CompressionStates.NECTAR);
+//        }
+//
+//    }
+//    public double calculateRPMNectar(double distance){
+//        return -0.105746 * Math.pow(distance, 2) +32.33112*distance +1558.21332;
+//    }
+//
+//    public double calculateRPMPollen(double distance){
+//        return -0.105746 * Math.pow(distance, 2) +32.33112*distance +1558.21332;
+//    }
 
     public void setShooterPower(double rpm){
 
         double velocity = Math.abs(shooterMotor.getVelocity());
         double currentRPM = toRPM(velocity);
+        targetRPM = rpm;
 
-        shooterPIDController.setPIDF(kP, kI, kD, kF);
-        double power = shooterPIDController.calculate(currentRPM, rpm);
-
-        power += (rpm > 0) ? (ShooterConstants.kF * (rpm / ShooterConstants.MAX_RPM)) : 0.0;
-        power = Range.clip(power, 0, 1);
-
-        shooterMotor.setPower(power);
-        shooterMotor2.setPower(power);
+        if (currentRPM <= rpm){
+            shooterMotor.setPower(1);
+        } else if (currentRPM > rpm){
+            shooterMotor.setPower(0);
+        }
 
         Telem.addData("Shooter Current RPM", currentRPM);
         Telem.addData("Shooter Target RPM", rpm);
 
+    }
+
+    public double getCurrentRPM(){
+        return toRPM(shooterMotor.getVelocity());
     }
 
     public enum ShooterStates {

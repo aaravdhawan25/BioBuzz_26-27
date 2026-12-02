@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.Utils.Constants.TurretConstants;
 public class Turret implements Subsystem {
 
     Servo turretServoOne, turretServoTwo;
-    TurretState state;
+    TurretState state = TurretState.FORWARD;
 
     public Turret(Servo turretServoOne, Servo turretServoTwo){
         this.turretServoOne = turretServoOne;

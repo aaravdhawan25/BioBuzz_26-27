@@ -52,44 +52,28 @@ public class TeleopBlue extends LinearOpMode {
 
         gp2.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
                 new ParallelCommandGroup(
-                        new ShooterCommand(robot, Shooter.ShooterStates.ON),
+                        new ShooterCommand(robot, Shooter.ShooterStates.NORMAL),
                         new TransferCommand(robot)
                 )
         );
         gp2.getGamepadButton(GamepadKeys.Button.Y).whenReleased(
                 new TransferCancelCommand(robot)
         );
-        gp2.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(
+        gp1.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(
                 new IntakeCommand(robot, Intake.IntakeStates.ON)
         );
-        gp2.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenReleased(
+        gp1.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenReleased(
                 new IntakeCommand(robot, Intake.IntakeStates.OFF)
         );
 
-        gp2.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(
-                new SequentialCommandGroup(
-                        new IntakeCommand(robot, Intake.IntakeStates.ON),
-                        new IntakeCommand(robot, Intake.RampStates.DEPLOYED)
-                )
 
-        );
-        gp2.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenReleased(
-                new SequentialCommandGroup(
-                        new IntakeCommand(robot, Intake.IntakeStates.ON),
-                        new IntakeCommand(robot, Intake.RampStates.RETRACTED)
-                )
 
-        );
 
         CommandScheduler.getInstance().schedule(
                 new BlockerCommand(robot, Blocker.BlockerState.CLOSED),
                 new TurretCommand(robot, Turret.TurretState.FORWARD),
                 new IntakeCommand(robot, Intake.RampStates.RETRACTED)
         );
-
-        while (opModeInInit()){
-
-        }
 
         waitForStart();
 

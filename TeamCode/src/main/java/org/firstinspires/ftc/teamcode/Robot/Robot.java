@@ -39,7 +39,6 @@ public class Robot {
     Servo turretServoOne, turretServoTwo;
     String color;
     boolean isAuto;
-    boolean holding;
     public static boolean isRed;
     public static Pose currentPose = new Pose(0,0,0);
     public Robot(HardwareMap map, Telemetry tel, String color, boolean isAuto){
@@ -52,22 +51,20 @@ public class Robot {
         this.color = color;
         this.isAuto = isAuto;
         this.isRed = color.equals("RED");
-        this.holding = false;
 
         this.intakeMotor = map.get(DcMotorEx.class, HardwareMapNames.intakeMotorConfig);
         this.transferMotor = map.get(DcMotorEx.class, HardwareMapNames.transferMotorConfig);
         this.shooterMotor = map.get(DcMotorEx.class, HardwareMapNames.shooterMotorConfig);
         this.shooterMotor2 = map.get(DcMotorEx.class, HardwareMapNames.shooterMotor2Config);
-        this.sensorV3 = map.get(RevColorSensorV3.class, HardwareMapNames.shooterSensorConfig);
-        this.flowerRamp = map.get(Servo.class, HardwareMapNames.flowerRampConfig);
-        this.compressionServo = map.get(Servo.class, HardwareMapNames.compressionServoConfig);
+//        this.sensorV3 = map.get(RevColorSensorV3.class, HardwareMapNames.shooterSensorConfig);
+//        this.flowerRamp = map.get(Servo.class, HardwareMapNames.flowerRampConfig);
         this.linearServo = map.get(Servo.class, HardwareMapNames.slidingTurretConfig);
         this.blockerServo = map.get(Servo.class, HardwareMapNames.blockerServoConfig);
         this.turretServoOne = map.get(Servo.class, HardwareMapNames.turretServo1Config);
         this.turretServoTwo = map.get(Servo.class, HardwareMapNames.turretServo2Config);
 
         intake = new Intake(intakeMotor, transferMotor, flowerRamp);
-        shooter = new Shooter(shooterMotor, shooterMotor2, compressionServo, linearServo, sensorV3);
+        shooter = new Shooter(shooterMotor, shooterMotor2, linearServo, sensorV3);
         blocker = new Blocker(blockerServo);
         turret = new Turret(turretServoOne, turretServoTwo);
         follower = Constants.create(map);
@@ -80,7 +77,7 @@ public class Robot {
     public void update(){
         CommandScheduler.getInstance().run();
         follower.update();
-        Telem.update();
+
         currentPose = follower.pose();
 
         if(intake != null)
@@ -91,6 +88,8 @@ public class Robot {
         }
         if(turret != null)
             Telem.addData("Turret State", turret.getState());
+
+        Telem.addData("Curr Pose", currentPose);
 
         Telem.update();
         for (LynxModule hub : hubs){

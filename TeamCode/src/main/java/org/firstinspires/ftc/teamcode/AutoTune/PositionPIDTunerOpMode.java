@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.AutoTune;
 import com.aaravdhawan25.pidautotuner.ftc.PIDMaster;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -40,6 +41,7 @@ import org.firstinspires.ftc.teamcode.AutoTune.TuningConfig;
  * these gains in your final code.
  */
 @TeleOp(name = "Position PID Tuner", group = "FtcAutoTune")
+@Disabled
 public class PositionPIDTunerOpMode extends LinearOpMode {
 
     @Override

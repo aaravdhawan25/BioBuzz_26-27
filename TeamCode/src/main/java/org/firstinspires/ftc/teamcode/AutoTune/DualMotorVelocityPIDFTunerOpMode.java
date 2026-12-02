@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.AutoTune;
 
 import com.aaravdhawan25.pidautotuner.ftc.DualMotorPIDMaster;
 import com.aaravdhawan25.pidautotuner.ftc.dashboard.AutoTuneTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -36,6 +37,7 @@ import org.firstinspires.ftc.teamcode.AutoTune.TuningConfig;
  * </ol>
  */
 @TeleOp(name = "Dual Velocity PIDF Tuner", group = "FtcAutoTune")
+@Disabled
 public class DualMotorVelocityPIDFTunerOpMode extends LinearOpMode {
 
     @Override

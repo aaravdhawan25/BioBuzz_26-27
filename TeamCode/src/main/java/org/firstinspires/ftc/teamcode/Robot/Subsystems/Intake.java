@@ -9,13 +9,13 @@ import org.firstinspires.ftc.teamcode.Utils.Constants.IntakeConstants;
 public class Intake implements Subsystem {
 
     DcMotorEx intakeMotor, transferMotor;
-    Servo flowerRamp;
-    IntakeStates states;
+//    Servo flowerRamp;
+    IntakeStates states = IntakeStates.OFF;
     RampStates state;
     public Intake(DcMotorEx intakeMotor, DcMotorEx transferMotor, Servo flowerRamp){
         this.intakeMotor = intakeMotor;
         this.transferMotor = transferMotor;
-        this.flowerRamp = flowerRamp;
+//        this.flowerRamp = flowerRamp;
     }
 
     public IntakeStates getState(){
@@ -34,7 +34,7 @@ public class Intake implements Subsystem {
                 transferMotor.setPower(IntakeConstants.intakeOnPower);
                 break;
             case OFF:
-                intakeMotor.setPower(IntakeConstants.intakeOnPower);
+                intakeMotor.setPower(IntakeConstants.intakeOffPower);
                 transferMotor.setPower(IntakeConstants.intakeOffPower);
                 break;
             case REVERSE:
@@ -51,10 +51,10 @@ public class Intake implements Subsystem {
 
         switch (state){
             case DEPLOYED:
-                flowerRamp.setPosition(IntakeConstants.rampDeployedPosition);
+//                flowerRamp.setPosition(IntakeConstants.rampDeployedPosition);
                 break;
             case RETRACTED:
-                flowerRamp.setPosition(IntakeConstants.rampRetractedPosition);
+//                flowerRamp.setPosition(IntakeConstants.rampRetractedPosition);
                 break;
         }
     }
