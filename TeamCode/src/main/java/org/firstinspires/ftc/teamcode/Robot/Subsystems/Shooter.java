@@ -1,21 +1,10 @@
 package org.firstinspires.ftc.teamcode.Robot.Subsystems;
 
-import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.kD;
-import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.kF;
-import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.kI;
-import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.kP;
-
-import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.util.Range;
 import com.seattlesolvers.solverslib.command.Subsystem;
-import com.seattlesolvers.solverslib.controller.PIDFController;
 
-import org.firstinspires.ftc.teamcode.Robot.Robot;
 import org.firstinspires.ftc.teamcode.Utils.Constants.DiagnosticConstants;
 import org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants;
-import org.firstinspires.ftc.teamcode.Utils.Constants.V3Constants;
 import org.firstinspires.ftc.teamcode.Utils.Telem;
 
 public class Shooter implements Subsystem {

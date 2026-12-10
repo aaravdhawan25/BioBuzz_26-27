@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.util.Range;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
 import org.firstinspires.ftc.teamcode.Robot.Robot;
+import org.firstinspires.ftc.teamcode.Utils.Constants.DiagnosticConstants;
 import org.firstinspires.ftc.teamcode.Utils.Constants.TurretConstants;
 import static org.firstinspires.ftc.teamcode.Utils.Constants.TurretConstants.lastPosition;
 
@@ -35,6 +36,18 @@ public class Turret implements Subsystem {
                         )
                 );
                 break;
+            case TESTING:
+                if (DiagnosticConstants.turretAuto){
+                    pointToGoal(
+                            Robot.getTurretPosition(
+                                    Robot.getCurrentPosition()
+                            )
+                    );
+                } else {
+                    setServoTurretPosition(DiagnosticConstants.turretManualPos);
+                }
+                break;
+
         }
     }
 

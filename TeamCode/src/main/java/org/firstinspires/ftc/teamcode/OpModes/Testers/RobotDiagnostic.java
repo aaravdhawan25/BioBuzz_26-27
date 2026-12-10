@@ -25,14 +25,17 @@ public class RobotDiagnostic extends LinearOpMode {
                 new TelemetryCommand("=====Testing=====", () -> ""),
                 new RunCommand(() -> robot.shooter.setState(DiagnosticConstants.shooterState)),
                 new RunCommand(() -> robot.turret.setState(DiagnosticConstants.turretState)),
-                new RunCommand(() -> robot.intake.setState(DiagnosticConstants.intakeState))
+                new RunCommand(() -> robot.intake.setState(DiagnosticConstants.intakeState)),
+                new RunCommand(() -> robot.blocker.setState(DiagnosticConstants.blockerState))
         );
+        
 
         if (isStopRequested()){
             robot.stop();
             return;
         }
 
+        waitForStart();
         while (opModeIsActive()){
             robot.update();
         }

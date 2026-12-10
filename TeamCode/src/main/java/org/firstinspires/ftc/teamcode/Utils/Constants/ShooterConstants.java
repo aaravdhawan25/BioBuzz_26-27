@@ -19,7 +19,6 @@ public class ShooterConstants {
     public static double nectarPose = 0.5;
     public static double slidesPollenServoPOS = 0;
     public static double slidesNectarServoPOS = 0.5;
-    public static Shooter.ShooterStates shooterState = Shooter.ShooterStates.OFF;
 
 
 }

@@ -100,8 +100,7 @@ public class Robot {
 
         Telem.addData("Curr Pose", currentPose);
 
-        Telem.addData("Dist. To Goal: ", getDistanceFromGoal(currentPose));
-
+        Telem.addData("Dist. To Goal", getDistanceFromGoal(currentPose));
         Telem.update();
         for (LynxModule hub : hubs){
             hub.clearBulkCache();
