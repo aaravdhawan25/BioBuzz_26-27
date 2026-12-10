@@ -86,7 +86,7 @@ public class Shooter implements Subsystem {
             shooterMotor2.setPower(1);
         } else if (currentRPM > rpm){
             shooterMotor.setPower(0);
-            shooterMotor.setPower(0);
+            shooterMotor2.setPower(0);
         }
 
         Telem.addData("Shooter Current RPM", currentRPM);
