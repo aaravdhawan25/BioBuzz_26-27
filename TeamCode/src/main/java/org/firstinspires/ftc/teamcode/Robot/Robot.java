@@ -68,6 +68,10 @@ public class Robot {
         turret = new Turret(turretServoOne, turretServoTwo);
         follower = Constants.create(map);
 
+        if (!isAuto) {
+            follower.setPose(currentPose);
+        }
+
         Telem.init(tel);
         CommandScheduler.getInstance().reset();
         CommandScheduler.getInstance().registerSubsystem(intake, shooter, blocker, turret);
