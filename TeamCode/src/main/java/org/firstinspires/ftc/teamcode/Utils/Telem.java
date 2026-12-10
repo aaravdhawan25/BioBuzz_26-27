@@ -5,12 +5,24 @@ import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Robot.Commands.TelemetryCommand;
+
+import java.util.Map;
+import java.util.function.Supplier;
 
 public class Telem {
     public static MultipleTelemetry telemetry;
 
     public static void init(Telemetry tel){
         telemetry = new MultipleTelemetry(FtcDashboard.getInstance().getTelemetry(), tel);
+        TelemetryCommand.lines.clear();   // fresh each OpMode
+    }
+
+    public static void update(){
+        for (Map.Entry<String, Supplier<Object>> line : TelemetryCommand.lines.entrySet()) {
+            telemetry.addData(line.getKey(), line.getValue().get());
+        }
+        telemetry.update();
     }
 
     public static void addData(String str, Object obj){
@@ -24,9 +36,7 @@ public class Telem {
         telemetry.addData(str,format,args);
     }
 
-    public static void update(){
-        telemetry.update();
-    }
+
 
 
 }

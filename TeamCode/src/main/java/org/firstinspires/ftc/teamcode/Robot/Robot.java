@@ -5,6 +5,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -62,6 +63,8 @@ public class Robot {
         this.intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         this.shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         this.shooterMotor2.setDirection(DcMotorSimple.Direction.FORWARD);
+        shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        shooterMotor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         intake = new Intake(intakeMotor, transferMotor, flowerRamp);
         shooter = new Shooter(shooterMotor, shooterMotor2);

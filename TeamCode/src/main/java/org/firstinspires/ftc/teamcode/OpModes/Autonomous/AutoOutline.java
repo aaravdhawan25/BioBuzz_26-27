@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.Robot.Commands.BlockerCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.FollowPathCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.IntakeCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.ShooterCommand;
+import org.firstinspires.ftc.teamcode.Robot.Commands.TelemetryCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.TransferCancelCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.TransferCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.TurretCommand;
@@ -45,13 +46,18 @@ public class AutoOutline extends OpMode {
         robot = new Robot(hardwareMap, telemetry, color, true);
         paths = new AutoPaths(color);
         CommandScheduler.getInstance().schedule(
+                new TelemetryCommand("Initialized: ", () -> "True"),
                 new BlockerCommand(robot, Blocker.BlockerState.CLOSED),
                 new TurretCommand(robot, Turret.TurretState.FORWARD),
                 new IntakeCommand(robot, Intake.RampStates.RETRACTED)
         );
 
         autonomous = new SequentialCommandGroup(
+                TelemetryCommand.removeCommand("Initialized: "),
+                new TelemetryCommand("Shooting Preloads", () -> ""),
                 shootFour(),
+                TelemetryCommand.removeCommand("Shooting Preloads"),
+                new TelemetryCommand("Current Path", () -> robot.follower.currentPath()),
                 intake(paths.startToGarden()),
                 new FollowPathCommand(robot.follower, paths.gardenToLaunch()),
                 shootFour(),

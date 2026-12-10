@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp
+@Disabled
 public class DriveTele extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
