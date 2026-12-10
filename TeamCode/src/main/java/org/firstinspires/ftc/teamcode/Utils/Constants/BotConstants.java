@@ -17,10 +17,4 @@ public class BotConstants {
     public static double redGoalPoseTipY = 82.00;
     public static double switchLine = 70;
 
-    public static String color = "RED";
-    public static Pose startPose = new Pose(AutoPoseData.mirrorX(AutoConstants.startX, color),
-                                            AutoPoseData.mirrorY(AutoConstants.startY, color),
-                                            AutoPoseData.mirrorHeading(AutoConstants.startHeading, color)
-                                    );
-
 }

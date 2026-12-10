@@ -13,11 +13,11 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.OpModes.Autonomous.AutoOutline;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Blocker;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Turret;
+import org.firstinspires.ftc.teamcode.Utils.AutoUtils.AutoConstants;
 import org.firstinspires.ftc.teamcode.Utils.AutoUtils.AutoPoseData;
 import org.firstinspires.ftc.teamcode.Utils.Constants.BotConstants;
 import org.firstinspires.ftc.teamcode.Utils.Constants.HardwareMapNames;
@@ -42,7 +42,7 @@ public class Robot {
     String color;
     boolean isAuto;
     public static boolean isRed;
-    public static Pose currentPose = BotConstants.startPose;
+    public static Pose currentPose = null;
 
     public Robot(HardwareMap map, Telemetry tel, String color, boolean isAuto){
 
@@ -54,9 +54,6 @@ public class Robot {
         this.color = color;
         this.isAuto = isAuto;
         this.isRed = color.equals("RED");
-
-        BotConstants.color = color;
-
         this.intakeMotor = map.get(DcMotorEx.class, HardwareMapNames.intakeMotorConfig);
         this.transferMotor = map.get(DcMotorEx.class, HardwareMapNames.transferMotorConfig);
         this.shooterMotor = map.get(DcMotorEx.class, HardwareMapNames.shooterMotorConfig);
@@ -77,7 +74,7 @@ public class Robot {
         follower = Constants.create(map);
 
         if (!isAuto) {
-            follower.setPose(currentPose);
+            follower.setPose(currentPose != null ? currentPose : startPose(color));
         }
 
         Telem.init(tel);
@@ -133,7 +130,7 @@ public class Robot {
     }
 
     public static Pose getCurrentPosition(){
-        return currentPose;
+        return currentPose != null ? currentPose : new Pose(0, 0, 0);
     }
 
     public static Pose getGoalPose(){
@@ -148,6 +145,13 @@ public class Robot {
         }
 
         return new Pose(BotConstants.blueGoalPoseX, BotConstants.blueGoalPoseStartY);
+    }
+
+    public static Pose startPose(String color) {
+        return PoseFactory.degrees().of(
+                AutoPoseData.mirrorX(AutoConstants.startX, color),
+                AutoPoseData.mirrorY(AutoConstants.startY, color),
+                AutoPoseData.mirrorHeading(AutoConstants.startHeading, color));
     }
 
     public static Pose getTurretPosition(Pose cur) {
