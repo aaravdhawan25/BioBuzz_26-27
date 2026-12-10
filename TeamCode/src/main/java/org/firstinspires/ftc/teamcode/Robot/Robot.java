@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.OpModes.Autonomous.AutoOutline;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Blocker;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Shooter;
@@ -41,7 +42,8 @@ public class Robot {
     String color;
     boolean isAuto;
     public static boolean isRed;
-    public static Pose currentPose = new Pose(0,0,0);
+    public static Pose currentPose = BotConstants.startPose;
+
     public Robot(HardwareMap map, Telemetry tel, String color, boolean isAuto){
 
         hubs = map.getAll(LynxModule.class);
@@ -52,6 +54,8 @@ public class Robot {
         this.color = color;
         this.isAuto = isAuto;
         this.isRed = color.equals("RED");
+
+        BotConstants.color = color;
 
         this.intakeMotor = map.get(DcMotorEx.class, HardwareMapNames.intakeMotorConfig);
         this.transferMotor = map.get(DcMotorEx.class, HardwareMapNames.transferMotorConfig);

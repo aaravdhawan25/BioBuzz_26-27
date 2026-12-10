@@ -12,6 +12,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import org.firstinspires.ftc.teamcode.Robot.Commands.BlockerCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.IntakeCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.ShooterCommand;
+import org.firstinspires.ftc.teamcode.Robot.Commands.TelemetryCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.TransferCancelCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.TransferCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.TurretCommand;
@@ -23,7 +24,7 @@ import org.firstinspires.ftc.teamcode.Robot.Subsystems.Turret;
 
 public class TeleopOutline extends LinearOpMode {
 
-    private final String color;
+    private String color;
 
     public TeleopOutline(String color) {
         this.color = color;
@@ -32,59 +33,60 @@ public class TeleopOutline extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         Robot robot = new Robot(hardwareMap, telemetry, color, false);
-        GamepadEx gp1 = new GamepadEx(gamepad1);
-        GamepadEx gp2 = new GamepadEx(gamepad2);
+        GamepadEx driver = new GamepadEx(gamepad1);
+        GamepadEx operator = new GamepadEx(gamepad2);
 
-        gp1.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(
+        driver.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(
                 new TurretCommand(robot, Turret.TurretState.MATH)
         );
-        gp1.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenReleased(
+        driver.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenReleased(
                 new TurretCommand(robot, Turret.TurretState.FORWARD)
         );
 
-        gp1.getGamepadButton(GamepadKeys.Button.DPAD_LEFT).whenPressed(
+        driver.getGamepadButton(GamepadKeys.Button.DPAD_LEFT).whenPressed(
                 new InstantCommand(robot::resetPosition)
         );
 
-        gp1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(
+        driver.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(
                 new IntakeCommand(robot, Intake.IntakeStates.REVERSE)
         );
-        gp1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenReleased(
+        driver.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenReleased(
                 new IntakeCommand(robot, Intake.IntakeStates.OFF)
         );
 
-        gp2.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(
+        operator.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(
                 new IntakeCommand(robot, Intake.IntakeStates.ON)
         );
-        gp2.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenReleased(
+        operator.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenReleased(
                 new IntakeCommand(robot, Intake.IntakeStates.OFF)
         );
 
-        gp2.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(
+        operator.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(
                 new SequentialCommandGroup(
                         new IntakeCommand(robot, Intake.RampStates.DEPLOYED)
                 )
         );
-        gp2.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenReleased(
+        operator.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenReleased(
                 new SequentialCommandGroup(
                         new IntakeCommand(robot, Intake.RampStates.RETRACTED)
                 )
         );
 
-        gp2.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
+        operator.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
                 new ParallelCommandGroup(
                         new ShooterCommand(robot, Shooter.ShooterStates.NORMAL),
                         new TransferCommand(robot)
                 )
         );
-        gp2.getGamepadButton(GamepadKeys.Button.Y).whenReleased(
+        operator.getGamepadButton(GamepadKeys.Button.Y).whenReleased(
                 new TransferCancelCommand(robot)
         );
 
         CommandScheduler.getInstance().schedule(
                 new BlockerCommand(robot, Blocker.BlockerState.CLOSED),
                 new TurretCommand(robot, Turret.TurretState.FORWARD),
-                new IntakeCommand(robot, Intake.RampStates.RETRACTED)
+                new IntakeCommand(robot, Intake.RampStates.RETRACTED),
+                new TelemetryCommand("Color: ", () -> color)
         );
 
         waitForStart();

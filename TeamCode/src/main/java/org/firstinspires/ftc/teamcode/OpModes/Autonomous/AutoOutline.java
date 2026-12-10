@@ -28,6 +28,8 @@ import org.firstinspires.ftc.teamcode.Robot.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Turret;
 import org.firstinspires.ftc.teamcode.Utils.AutoUtils.AutoConstants;
 import org.firstinspires.ftc.teamcode.Utils.AutoUtils.AutoPoseData;
+import org.firstinspires.ftc.teamcode.Utils.Constants.BotConstants;
+import org.firstinspires.ftc.teamcode.Utils.Telem;
 
 public class AutoOutline extends OpMode {
 
@@ -45,6 +47,7 @@ public class AutoOutline extends OpMode {
     public void init() {
         robot = new Robot(hardwareMap, telemetry, color, true);
         paths = new AutoPaths(color);
+        Telem.update();
         CommandScheduler.getInstance().schedule(
                 new TelemetryCommand("Initialized: ", () -> "True"),
                 new BlockerCommand(robot, Blocker.BlockerState.CLOSED),
@@ -156,7 +159,6 @@ public class AutoOutline extends OpMode {
         public AutoPaths(String color) {
             startPose = pose(AutoPoseData.startPose, color);
             gardenPollenPose = pose(AutoPoseData.gardenPollenPose, color);
-
             hiveLaunchPose = pose(AutoPoseData.hiveLaunchPose, color);
             gardenToLaunchControl1 = pose(AutoPoseData.gardenToLaunchControl1, color);
             gardenToLaunchControl2 = pose(AutoPoseData.gardenToLaunchControl2, color);
