@@ -16,6 +16,7 @@ import org.firstinspires.ftc.teamcode.Robot.Subsystems.Blocker;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Turret;
+import org.firstinspires.ftc.teamcode.Utils.AutoUtils.AutoPoseData;
 import org.firstinspires.ftc.teamcode.Utils.Constants.BotConstants;
 import org.firstinspires.ftc.teamcode.Utils.Constants.HardwareMapNames;
 import org.firstinspires.ftc.teamcode.Utils.Constants.TurretConstants;
@@ -110,9 +111,11 @@ public class Robot {
     }
 
     public void resetPosition(){
-        follower.setPose(PoseFactory.degrees().of(8.483, 8.263, 90));
+        follower.setPose(PoseFactory.degrees().of(
+                AutoPoseData.mirrorX(8.483, color),
+                AutoPoseData.mirrorY(8.263, color),
+                AutoPoseData.mirrorHeading(90, color)));
     }
-
     public static double getDistanceFromGoal(Pose pose){
         Pose goalPose = Robot.getGoalPose();
 
