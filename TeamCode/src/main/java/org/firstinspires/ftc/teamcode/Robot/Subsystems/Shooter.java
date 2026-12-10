@@ -13,6 +13,7 @@ import com.seattlesolvers.solverslib.command.Subsystem;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 
 import org.firstinspires.ftc.teamcode.Robot.Robot;
+import org.firstinspires.ftc.teamcode.Utils.Constants.DiagnosticConstants;
 import org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants;
 import org.firstinspires.ftc.teamcode.Utils.Constants.V3Constants;
 import org.firstinspires.ftc.teamcode.Utils.Telem;
@@ -24,12 +25,9 @@ public class Shooter implements Subsystem {
     public static CompressionStates compressionStates = CompressionStates.POLLEN;
 
     private double targetRPM = 0;
-    PIDFController shooterPIDController;
     public Shooter(DcMotorEx shooterMotor, DcMotorEx shooterMotor2){
         this.shooterMotor = shooterMotor;
         this.shooterMotor2 = shooterMotor2;
-        this.shooterPIDController = new PIDFController(kP, kI, kD, kF);
-        this.shooterPIDController.setTolerance(10);
     }
 
     public ShooterStates getShooterState(){
@@ -51,6 +49,9 @@ public class Shooter implements Subsystem {
                 setShooterPower(ShooterConstants.normRPM);
                 break;
             case MATH:
+                break;
+            case TESTING:
+                setShooterPower(DiagnosticConstants.shooterTestingRPM);
                 break;
 
 
@@ -102,6 +103,7 @@ public class Shooter implements Subsystem {
         NORMAL,
         MATH,
         OFF,
+        TESTING
     }
 
     public enum CompressionStates {

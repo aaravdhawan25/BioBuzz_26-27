@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
+import org.firstinspires.ftc.teamcode.Utils.Constants.DiagnosticConstants;
 import org.firstinspires.ftc.teamcode.Utils.Constants.IntakeConstants;
 
 public class Intake implements Subsystem {
@@ -41,6 +42,13 @@ public class Intake implements Subsystem {
                 intakeMotor.setPower(IntakeConstants.intakeReversePower);
                 transferMotor.setPower(IntakeConstants.intakeReversePower);
                 break;
+            case TESTING:
+                intakeMotor.setPower(
+                        DiagnosticConstants.isIntake ? IntakeConstants.intakeOnPower : IntakeConstants.intakeOffPower
+                );
+                transferMotor.setPower(
+                        DiagnosticConstants.isTransfer ? IntakeConstants.intakeOnPower : IntakeConstants.intakeOffPower
+                );
 
         }
 
@@ -67,7 +75,8 @@ public class Intake implements Subsystem {
     public enum IntakeStates {
         ON,
         OFF,
-        REVERSE
+        REVERSE,
+        TESTING
     }
 
     public enum RampStates {

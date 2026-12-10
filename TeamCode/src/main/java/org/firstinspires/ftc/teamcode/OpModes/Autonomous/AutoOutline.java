@@ -202,10 +202,6 @@ public class AutoOutline extends OpMode {
         public Path flowerToPark() {
             return Paths.curve(flowerPose, flowerToParkControl1, flowerToParkControl2, loadingZoneParkPose).reverseTangent();
         }
-
-        public Pose getStartPose() {
-            return startPose;
-        }
     }
 
 }

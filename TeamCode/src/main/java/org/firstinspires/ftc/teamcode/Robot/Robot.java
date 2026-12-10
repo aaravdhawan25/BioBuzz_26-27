@@ -20,6 +20,7 @@ import org.firstinspires.ftc.teamcode.Robot.Subsystems.Turret;
 import org.firstinspires.ftc.teamcode.Utils.AutoUtils.AutoConstants;
 import org.firstinspires.ftc.teamcode.Utils.AutoUtils.AutoPoseData;
 import org.firstinspires.ftc.teamcode.Utils.Constants.BotConstants;
+import org.firstinspires.ftc.teamcode.Utils.Constants.DiagnosticConstants;
 import org.firstinspires.ftc.teamcode.Utils.Constants.HardwareMapNames;
 import org.firstinspires.ftc.teamcode.Utils.Constants.TurretConstants;
 import org.firstinspires.ftc.teamcode.Utils.Telem;
@@ -99,6 +100,8 @@ public class Robot {
 
         Telem.addData("Curr Pose", currentPose);
 
+        Telem.addData("Dist. To Goal: ", getDistanceFromGoal(currentPose));
+
         Telem.update();
         for (LynxModule hub : hubs){
             hub.clearBulkCache();
@@ -156,13 +159,14 @@ public class Robot {
 
     public static Pose getTurretPosition(Pose cur) {
         double heading = cur.heading();
-        double turretX = (Shooter.getCompressionState() == Shooter.CompressionStates.NECTAR) ? (cur.x()
+        double turretX = (Shooter.getCompressionState() == Shooter.CompressionStates.POLLEN) ? (cur.x()
                 + TurretConstants.turretXOFFSET * Math.cos(heading)
                 - TurretConstants.turretYOFFSET * Math.sin(heading)) : cur.x();
-        double turretY = (Shooter.getCompressionState() == Shooter.CompressionStates.NECTAR) ? (cur.y()
+        double turretY = (Shooter.getCompressionState() == Shooter.CompressionStates.POLLEN) ? (cur.y()
                 + TurretConstants.turretXOFFSET * Math.sin(heading)
                 + TurretConstants.turretYOFFSET * Math.cos(heading)) : cur.y();
 
         return new Pose(turretX, turretY, heading);
     }
+
 }

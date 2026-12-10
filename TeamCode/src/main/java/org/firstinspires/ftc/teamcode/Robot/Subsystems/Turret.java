@@ -70,7 +70,8 @@ public class Turret implements Subsystem {
 
     public enum TurretState {
         FORWARD,
-        MATH
+        MATH,
+        TESTING
     }
 
 

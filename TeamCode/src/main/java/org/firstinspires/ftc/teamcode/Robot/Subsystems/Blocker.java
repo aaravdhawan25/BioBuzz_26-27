@@ -38,7 +38,9 @@ public class Blocker implements Subsystem {
 
     public enum BlockerState {
         CLOSED,
-        OPEN
+        OPEN,
+        TESTING
+
     }
 
 }
