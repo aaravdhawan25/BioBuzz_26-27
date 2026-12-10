@@ -10,11 +10,6 @@ public class AutoPoseData {
     public static Pose startPose = new Pose(AutoConstants.startX, AutoConstants.startY, Math.toRadians(AutoConstants.startHeading));
 
     public static Pose gardenPollenPose = new Pose(AutoConstants.gardenPollenX, AutoConstants.gardenPollenY, Math.toRadians(AutoConstants.gardenPollenHeading));
-    public static Pose startToGardenControl = new Pose(AutoConstants.startToGardenContX, AutoConstants.startToGardenContY, 0);
-    public static Pose gardenTurnSeg1Start = new Pose(AutoConstants.gardenPollenX, AutoConstants.gardenPollenY, Math.toRadians(AutoConstants.gardenTurnSeg1StartHeading));
-    public static Pose gardenTurnSeg1End = new Pose(AutoConstants.gardenPollenX, AutoConstants.gardenPollenY, Math.toRadians(AutoConstants.gardenTurnSeg1EndHeading));
-    public static Pose gardenTurnSeg2Start = new Pose(AutoConstants.gardenPollenX, AutoConstants.gardenPollenY, Math.toRadians(AutoConstants.gardenTurnSeg2StartHeading));
-    public static Pose gardenTurnSeg2End = new Pose(AutoConstants.gardenPollenX, AutoConstants.gardenPollenY, Math.toRadians(AutoConstants.gardenTurnSeg2EndHeading));
 
     public static Pose hiveLaunchPose = new Pose(AutoConstants.hiveLaunchX, AutoConstants.hiveLaunchY, Math.toRadians(AutoConstants.hiveLaunchHeading));
     public static Pose gardenToLaunchControl1 = new Pose(AutoConstants.gardenToLaunchCont1X, AutoConstants.gardenToLaunchCont1Y, 0);

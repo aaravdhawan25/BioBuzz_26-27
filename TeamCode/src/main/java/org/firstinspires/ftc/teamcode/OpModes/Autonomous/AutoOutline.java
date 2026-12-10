@@ -127,11 +127,6 @@ public class AutoOutline extends OpMode {
 
         Pose startPose;
         Pose gardenPollenPose;
-        Pose startToGardenControl;
-        Pose gardenTurnSeg1Start;
-        Pose gardenTurnSeg1End;
-        Pose gardenTurnSeg2Start;
-        Pose gardenTurnSeg2End;
         Pose hiveLaunchPose;
         Pose gardenToLaunchControl1;
         Pose gardenToLaunchControl2;
@@ -146,13 +141,7 @@ public class AutoOutline extends OpMode {
 
         public AutoPaths(String color) {
             startPose = pose(AutoPoseData.startPose, color);
-
             gardenPollenPose = pose(AutoPoseData.gardenPollenPose, color);
-            startToGardenControl = pose(AutoPoseData.startToGardenControl, color);
-            gardenTurnSeg1Start = pose(AutoPoseData.gardenTurnSeg1Start, color);
-            gardenTurnSeg1End = pose(AutoPoseData.gardenTurnSeg1End, color);
-            gardenTurnSeg2Start = pose(AutoPoseData.gardenTurnSeg2Start, color);
-            gardenTurnSeg2End = pose(AutoPoseData.gardenTurnSeg2End, color);
 
             hiveLaunchPose = pose(AutoPoseData.hiveLaunchPose, color);
             gardenToLaunchControl1 = pose(AutoPoseData.gardenToLaunchControl1, color);
@@ -179,17 +168,15 @@ public class AutoOutline extends OpMode {
         }
 
         public Path startToGarden() {
-            return Paths.curve(startPose, startToGardenControl, gardenPollenPose)
-                    .heading(Interpolator.piecewise()
-                            .until(AutoConstants.gardenTurnSplit, Interpolator.linear(gardenTurnSeg1Start, gardenTurnSeg1End))
-                            .until(AutoConstants.gardenEndTValue, Interpolator.linear(gardenTurnSeg2Start, gardenTurnSeg2End)));
-        }
+            Path p = Paths.line(startPose, gardenPollenPose).linear(startPose, gardenPollenPose);
 
+            return p;
+        }
         public Path gardenToLaunch() {
             return Paths.curve(gardenPollenPose, gardenToLaunchControl1, gardenToLaunchControl2, hiveLaunchPose)
                     .heading(Interpolator.piecewise()
                             .until(AutoConstants.launchTurnSplit, Interpolator.linear(launchTurnStart, launchTurnEnd))
-                            .until(AutoConstants.launchEndTValue, Interpolator.tangent));
+                            .until(1.0, Interpolator.tangent));
         }
 
         public Path launchToFlower() {
@@ -203,7 +190,6 @@ public class AutoOutline extends OpMode {
         public Pose getStartPose() {
             return startPose;
         }
-
     }
 
 }

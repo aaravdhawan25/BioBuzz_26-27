@@ -12,10 +12,10 @@ public class HardwareMapNames {
     public static String turretServo1Config = "turretServoOne";
     public static String turretServo2Config = "turretServoTwo";
     public static String blockerServoConfig = "blocker";
-    public static String slidingTurretConfig = "slides";
-    public static String compressionServoConfig = "compressionServo";
+    public static String slidingTurretConfig = "slidesServo";
+//    public static String compressionServoConfig = "compressionServo";
     public static String flowerRampConfig = "flowerRamp";
-    public static String shooterSensorConfig = "shooterSensor";
+//    public static String shooterSensorConfig = "shooterSensor";
 
 
 

@@ -6,6 +6,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
@@ -62,6 +63,9 @@ public class Robot {
         this.blockerServo = map.get(Servo.class, HardwareMapNames.blockerServoConfig);
         this.turretServoOne = map.get(Servo.class, HardwareMapNames.turretServo1Config);
         this.turretServoTwo = map.get(Servo.class, HardwareMapNames.turretServo2Config);
+        this.intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        this.shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        this.shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
 
         intake = new Intake(intakeMotor, transferMotor, flowerRamp);
         shooter = new Shooter(shooterMotor, shooterMotor2, linearServo, sensorV3);

@@ -6,6 +6,7 @@ import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.kI
 import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.kP;
 
 import com.acmerobotics.dashboard.config.Config;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -25,15 +26,16 @@ public class ShooterTester extends LinearOpMode {
     DcMotorEx shooterDown;
     DcMotorEx shooterTop;
 
+
     @Override
     public void runOpMode() throws InterruptedException {
         Telem.init(telemetry);
-        shooterTop = hardwareMap.get(DcMotorEx.class, "TopShooter");
-        shooterDown = hardwareMap.get(DcMotorEx.class, "DownShooter");
+        shooterTop = hardwareMap.get(DcMotorEx.class, "topShooter");
+        shooterDown = hardwareMap.get(DcMotorEx.class, "bottomShooter");
         shooterTop.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         shooterDown.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         shooterTop.setDirection(DcMotorSimple.Direction.REVERSE);
-        shooterDown.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooterDown.setDirection(DcMotorSimple.Direction.FORWARD);
 
         if (isStopRequested()){
             return;
