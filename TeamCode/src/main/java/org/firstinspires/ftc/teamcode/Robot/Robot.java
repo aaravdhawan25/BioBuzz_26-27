@@ -60,7 +60,7 @@ public class Robot {
         this.turretServoTwo = map.get(Servo.class, HardwareMapNames.turretServo2Config);
         this.intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         this.shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        this.shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
+        this.shooterMotor2.setDirection(DcMotorSimple.Direction.FORWARD);
 
         intake = new Intake(intakeMotor, transferMotor, flowerRamp);
         shooter = new Shooter(shooterMotor, shooterMotor2);

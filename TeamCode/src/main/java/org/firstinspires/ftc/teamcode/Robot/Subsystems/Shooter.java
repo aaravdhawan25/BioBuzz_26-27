@@ -83,7 +83,9 @@ public class Shooter implements Subsystem {
 
         if (currentRPM <= rpm){
             shooterMotor.setPower(1);
+            shooterMotor2.setPower(1);
         } else if (currentRPM > rpm){
+            shooterMotor.setPower(0);
             shooterMotor.setPower(0);
         }
 
@@ -99,7 +101,6 @@ public class Shooter implements Subsystem {
     public enum ShooterStates {
         NORMAL,
         MATH,
-        ON,
         OFF,
     }
 

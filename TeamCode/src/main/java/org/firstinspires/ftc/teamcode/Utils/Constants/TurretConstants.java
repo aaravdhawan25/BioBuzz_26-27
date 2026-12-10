@@ -11,4 +11,6 @@ public class TurretConstants {
     public static double turretCenterXOFFSET = 0.0;
     public static double turretYOFFSET = 0.4;
 
+    public static double lastPosition = 0.5;
+
 }

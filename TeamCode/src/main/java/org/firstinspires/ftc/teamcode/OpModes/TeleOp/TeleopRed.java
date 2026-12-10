@@ -76,7 +76,7 @@ public class TeleopRed extends LinearOpMode {
         );
         gp2.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenReleased(
                 new SequentialCommandGroup(
-                        new IntakeCommand(robot, Intake.IntakeStates.ON),
+                        new IntakeCommand(robot, Intake.IntakeStates.OFF),
                         new IntakeCommand(robot, Intake.RampStates.RETRACTED)
                 )
 
