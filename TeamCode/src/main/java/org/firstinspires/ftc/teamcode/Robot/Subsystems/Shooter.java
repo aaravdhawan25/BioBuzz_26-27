@@ -20,18 +20,14 @@ import org.firstinspires.ftc.teamcode.Utils.Telem;
 public class Shooter implements Subsystem {
 
     DcMotorEx shooterMotor, shooterMotor2;
-    RevColorSensorV3 sensorV3;
-    Servo linearServo;
     ShooterStates shooterStates = ShooterStates.OFF;
     public static CompressionStates compressionStates = CompressionStates.POLLEN;
 
     private double targetRPM = 0;
     PIDFController shooterPIDController;
-    public Shooter(DcMotorEx shooterMotor, DcMotorEx shooterMotor2, Servo linearServo, RevColorSensorV3 sensorV3){
+    public Shooter(DcMotorEx shooterMotor, DcMotorEx shooterMotor2){
         this.shooterMotor = shooterMotor;
         this.shooterMotor2 = shooterMotor2;
-        this.linearServo = linearServo;
-        this.sensorV3 = sensorV3;
         this.shooterPIDController = new PIDFController(kP, kI, kD, kF);
         this.shooterPIDController.setTolerance(10);
     }
@@ -78,9 +74,6 @@ public class Shooter implements Subsystem {
 
     public boolean atTargetSpeed(){
         return Math.abs(targetRPM - getCurrentRPM()) <= 100 && getShooterState() != ShooterStates.OFF;
-    }
-    public void setLinearShooterPosition(double pos){
-        linearServo.setPosition(pos);
     }
     public void setShooterPower(double rpm){
 

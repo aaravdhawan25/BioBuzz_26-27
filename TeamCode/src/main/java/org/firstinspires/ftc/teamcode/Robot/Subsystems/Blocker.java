@@ -6,11 +6,11 @@ import com.seattlesolvers.solverslib.command.Subsystem;
 import org.firstinspires.ftc.teamcode.Utils.Constants.BlockerConstants;
 
 public class Blocker implements Subsystem {
-    Servo blockerServo;
+    Servo slidesServo;
     BlockerState state = BlockerState.CLOSED;
 
     public Blocker(Servo blockerServo){
-        this.blockerServo = blockerServo;
+        this.slidesServo = blockerServo;
     }
 
     public BlockerState getState(){
@@ -22,10 +22,10 @@ public class Blocker implements Subsystem {
 
         switch (state){
             case CLOSED:
-                blockerServo.setPosition(BlockerConstants.blockerClosed);
+                slidesServo.setPosition(BlockerConstants.blockerClosed);
                 break;
             case OPEN:
-                blockerServo.setPosition(BlockerConstants.blockerOpen);
+                slidesServo.setPosition(BlockerConstants.blockerOpen);
                 break;
         }
 

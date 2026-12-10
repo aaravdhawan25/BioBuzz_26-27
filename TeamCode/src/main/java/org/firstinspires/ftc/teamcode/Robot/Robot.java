@@ -33,10 +33,8 @@ public class Robot {
     public Blocker blocker;
     DcMotorEx intakeMotor, transferMotor;
     DcMotorEx shooterMotor, shooterMotor2;
-    RevColorSensorV3 sensorV3;
     Servo flowerRamp;
-    Servo compressionServo, linearServo;
-    Servo blockerServo;
+    Servo linearServo;
     Servo turretServoOne, turretServoTwo;
     String color;
     boolean isAuto;
@@ -57,10 +55,7 @@ public class Robot {
         this.transferMotor = map.get(DcMotorEx.class, HardwareMapNames.transferMotorConfig);
         this.shooterMotor = map.get(DcMotorEx.class, HardwareMapNames.shooterMotorConfig);
         this.shooterMotor2 = map.get(DcMotorEx.class, HardwareMapNames.shooterMotor2Config);
-//        this.sensorV3 = map.get(RevColorSensorV3.class, HardwareMapNames.shooterSensorConfig);
-//        this.flowerRamp = map.get(Servo.class, HardwareMapNames.flowerRampConfig);
         this.linearServo = map.get(Servo.class, HardwareMapNames.slidingTurretConfig);
-        this.blockerServo = map.get(Servo.class, HardwareMapNames.blockerServoConfig);
         this.turretServoOne = map.get(Servo.class, HardwareMapNames.turretServo1Config);
         this.turretServoTwo = map.get(Servo.class, HardwareMapNames.turretServo2Config);
         this.intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -68,8 +63,8 @@ public class Robot {
         this.shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
 
         intake = new Intake(intakeMotor, transferMotor, flowerRamp);
-        shooter = new Shooter(shooterMotor, shooterMotor2, linearServo, sensorV3);
-        blocker = new Blocker(blockerServo);
+        shooter = new Shooter(shooterMotor, shooterMotor2);
+        blocker = new Blocker(linearServo);
         turret = new Turret(turretServoOne, turretServoTwo);
         follower = Constants.create(map);
 

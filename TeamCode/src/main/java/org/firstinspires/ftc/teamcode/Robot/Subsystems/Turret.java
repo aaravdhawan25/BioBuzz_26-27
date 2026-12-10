@@ -26,7 +26,7 @@ public class Turret implements Subsystem {
         this.state = state;
         switch (state){
             case FORWARD:
-                setServoTurretPosition(TurretConstants.turretForwardPos);
+                setServoTurretPosition(turretServoOne.getPosition());
                 break;
             case MATH:
                 pointToGoal(
@@ -57,6 +57,7 @@ public class Turret implements Subsystem {
 
         double degAngle = Math.toDegrees(robotRelativeAngle);
         double servoPosition = TurretConstants.OFFSET + TurretConstants.slopeMultiplier * degAngle;
+        setServoTurretPosition(servoPosition);
 
     }
 
