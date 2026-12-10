@@ -53,7 +53,6 @@ public class TeleopOutline extends LinearOpMode {
                 new IntakeCommand(robot, Intake.IntakeStates.OFF)
         );
 
-        // ---------- Driver 2: intake, ramp, shooting ----------
         gp2.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(
                 new IntakeCommand(robot, Intake.IntakeStates.ON)
         );
@@ -63,13 +62,11 @@ public class TeleopOutline extends LinearOpMode {
 
         gp2.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(
                 new SequentialCommandGroup(
-                        new IntakeCommand(robot, Intake.IntakeStates.ON),
                         new IntakeCommand(robot, Intake.RampStates.DEPLOYED)
                 )
         );
         gp2.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenReleased(
                 new SequentialCommandGroup(
-                        new IntakeCommand(robot, Intake.IntakeStates.OFF),
                         new IntakeCommand(robot, Intake.RampStates.RETRACTED)
                 )
         );
