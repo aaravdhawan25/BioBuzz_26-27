@@ -47,13 +47,13 @@ public class AutoOutline extends OpMode {
     public void init() {
         robot = new Robot(hardwareMap, telemetry, color, true);
         paths = new AutoPaths(color);
-        Telem.update();
         CommandScheduler.getInstance().schedule(
                 new TelemetryCommand("Initialized: ", () -> "True"),
                 new BlockerCommand(robot, Blocker.BlockerState.CLOSED),
                 new TurretCommand(robot, Turret.TurretState.FORWARD),
                 new IntakeCommand(robot, Intake.RampStates.RETRACTED)
         );
+        Telem.update();
 
         autonomous = new SequentialCommandGroup(
                 TelemetryCommand.removeCommand("Initialized: "),
