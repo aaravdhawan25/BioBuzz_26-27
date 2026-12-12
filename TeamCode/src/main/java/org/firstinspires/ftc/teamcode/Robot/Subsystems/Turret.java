@@ -14,6 +14,8 @@ public class Turret implements Subsystem {
 
     Servo turretServoOne, turretServoTwo;
     TurretState state = TurretState.FORWARD;
+
+
     public Turret(Servo turretServoOne, Servo turretServoTwo){
         this.turretServoOne = turretServoOne;
         this.turretServoTwo = turretServoTwo;
@@ -27,7 +29,7 @@ public class Turret implements Subsystem {
         this.state = state;
         switch (state){
             case FORWARD:
-                setServoTurretPosition(lastPosition);
+                setServoTurretPosition(0.5);
                 break;
             case MATH:
                 pointToGoal(
@@ -63,7 +65,7 @@ public class Turret implements Subsystem {
                 hive.x() - cur.x()
         );
 
-        double robotRelativeAngle = fieldRelativeAngle - cur.heading() - Math.PI;
+        double robotRelativeAngle = fieldRelativeAngle - cur.heading();
 
         while (robotRelativeAngle > Math.PI) robotRelativeAngle -= 2 * Math.PI;
         while (robotRelativeAngle < -Math.PI) robotRelativeAngle += 2 * Math.PI;

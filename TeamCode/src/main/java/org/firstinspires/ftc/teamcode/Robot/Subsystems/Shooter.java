@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Robot.Subsystems;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
+import org.firstinspires.ftc.teamcode.Robot.Robot;
 import org.firstinspires.ftc.teamcode.Utils.Constants.DiagnosticConstants;
 import org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants;
 import org.firstinspires.ftc.teamcode.Utils.Telem;
@@ -38,6 +39,7 @@ public class Shooter implements Subsystem {
                 setShooterPower(ShooterConstants.normRPM);
                 break;
             case MATH:
+                setShooterPower(getRpm(Robot.getDistanceFromGoal(Robot.getCurrentPosition())));
                 break;
             case TESTING:
                 setShooterPower(DiagnosticConstants.shooterTestingRPM);
@@ -82,6 +84,10 @@ public class Shooter implements Subsystem {
         Telem.addData("Shooter Current RPM", currentRPM);
         Telem.addData("Shooter Target RPM", rpm);
 
+    }
+
+    public double getRpm(double x){
+        return 11.08557*x+2500;
     }
 
     public double getCurrentRPM(){

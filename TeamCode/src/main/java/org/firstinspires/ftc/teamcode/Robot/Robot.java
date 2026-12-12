@@ -38,7 +38,7 @@ public class Robot {
     DcMotorEx intakeMotor, transferMotor;
     DcMotorEx shooterMotor, shooterMotor2;
     Servo flowerRamp;
-    Servo linearServo;
+    Servo linearServo, blockerServo;
     Servo turretServoOne, turretServoTwo;
     String color;
     boolean isAuto;
@@ -56,12 +56,15 @@ public class Robot {
         this.isAuto = isAuto;
         this.isRed = color.equals("RED");
         this.intakeMotor = map.get(DcMotorEx.class, HardwareMapNames.intakeMotorConfig);
+        this.blockerServo = map.get(Servo.class, HardwareMapNames.blockerServoConfig);
         this.transferMotor = map.get(DcMotorEx.class, HardwareMapNames.transferMotorConfig);
         this.shooterMotor = map.get(DcMotorEx.class, HardwareMapNames.shooterMotorConfig);
         this.shooterMotor2 = map.get(DcMotorEx.class, HardwareMapNames.shooterMotor2Config);
         this.linearServo = map.get(Servo.class, HardwareMapNames.slidingTurretConfig);
         this.turretServoOne = map.get(Servo.class, HardwareMapNames.turretServo1Config);
+        turretServoOne.setDirection(Servo.Direction.REVERSE);
         this.turretServoTwo = map.get(Servo.class, HardwareMapNames.turretServo2Config);
+        turretServoTwo.setDirection(Servo.Direction.REVERSE);
         this.intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         this.shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         this.shooterMotor2.setDirection(DcMotorSimple.Direction.FORWARD);
@@ -70,7 +73,7 @@ public class Robot {
 
         intake = new Intake(intakeMotor, transferMotor, flowerRamp);
         shooter = new Shooter(shooterMotor, shooterMotor2);
-        blocker = new Blocker(linearServo);
+        blocker = new Blocker(linearServo, blockerServo);
         turret = new Turret(turretServoOne, turretServoTwo);
         follower = Constants.create(map);
 
@@ -118,9 +121,9 @@ public class Robot {
 
     public void resetPosition(){
         follower.setPose(PoseFactory.degrees().of(
-                AutoPoseData.mirrorX(8.483, color),
-                AutoPoseData.mirrorY(8.263, color),
-                AutoPoseData.mirrorHeading(90, color)));
+                0,
+                0,
+                180));
     }
     public static double getDistanceFromGoal(Pose pose){
         Pose goalPose = Robot.getGoalPose();
@@ -158,12 +161,14 @@ public class Robot {
 
     public static Pose getTurretPosition(Pose cur) {
         double heading = cur.heading();
-        double turretX = (Shooter.getCompressionState() == Shooter.CompressionStates.POLLEN) ? (cur.x()
+        double turretX = (Blocker.getState() == Blocker.BlockerState.OPEN) ? (cur.x()
                 + TurretConstants.turretXOFFSET * Math.cos(heading)
-                - TurretConstants.turretYOFFSET * Math.sin(heading)) : cur.x();
-        double turretY = (Shooter.getCompressionState() == Shooter.CompressionStates.POLLEN) ? (cur.y()
-                + TurretConstants.turretXOFFSET * Math.sin(heading)
-                + TurretConstants.turretYOFFSET * Math.cos(heading)) : cur.y();
+                - TurretConstants.turretYOFFSET * Math.sin(heading)) : cur.x()
+                + TurretConstants.turretXSecondOFFSET * Math.cos(heading)
+                - TurretConstants.turretYSecondOFFSET * Math.sin(heading);
+        double turretY = (Blocker.getState() == Blocker.BlockerState.OPEN) ? (cur.y()
+                + TurretConstants.turretXSecondOFFSET * Math.sin(heading)
+                + TurretConstants.turretYSecondOFFSET * Math.cos(heading)): cur.y();
 
         return new Pose(turretX, turretY, heading);
     }

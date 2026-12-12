@@ -2,28 +2,23 @@ package org.firstinspires.ftc.teamcode.Utils.AutoUtils;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.math.Pose;
-import org.firstinspires.ftc.teamcode.Utils.AutoUtils.AutoConstants;
 
 @Config
 public class AutoPoseData {
 
     public static Pose startPose = new Pose(AutoConstants.startX, AutoConstants.startY, Math.toRadians(AutoConstants.startHeading));
 
-    public static Pose gardenPollenPose = new Pose(AutoConstants.gardenPollenX, AutoConstants.gardenPollenY, Math.toRadians(AutoConstants.gardenPollenHeading));
+    public static Pose gardenPose = new Pose(AutoConstants.gardenX, AutoConstants.gardenY, Math.toRadians(AutoConstants.gardenHeading));
 
-    public static Pose hiveLaunchPose = new Pose(AutoConstants.hiveLaunchX, AutoConstants.hiveLaunchY, Math.toRadians(AutoConstants.hiveLaunchHeading));
-    public static Pose gardenToLaunchControl1 = new Pose(AutoConstants.gardenToLaunchCont1X, AutoConstants.gardenToLaunchCont1Y, 0);
-    public static Pose gardenToLaunchControl2 = new Pose(AutoConstants.gardenToLaunchCont2X, AutoConstants.gardenToLaunchCont2Y, 0);
-    public static Pose launchTurnStart = new Pose(AutoConstants.hiveLaunchX, AutoConstants.hiveLaunchY, Math.toRadians(AutoConstants.launchTurnStartHeading));
-    public static Pose launchTurnEnd = new Pose(AutoConstants.hiveLaunchX, AutoConstants.hiveLaunchY, Math.toRadians(AutoConstants.launchTurnEndHeading));
+    public static Pose launchPose = new Pose(AutoConstants.launchX, AutoConstants.launchY, Math.toRadians(AutoConstants.launchHeading));
+    public static Pose gardenToLaunchControl = new Pose(AutoConstants.gardenToLaunchContX, AutoConstants.gardenToLaunchContY, 0);
 
-    public static Pose launchDepartPose = new Pose(AutoConstants.hiveLaunchX, AutoConstants.hiveLaunchY, Math.toRadians(AutoConstants.launchDepartHeading));
-    public static Pose flowerPose = new Pose(AutoConstants.flowerX, AutoConstants.flowerY, Math.toRadians(AutoConstants.flowerHeading));
-    public static Pose launchToFlowerControl = new Pose(AutoConstants.launchToFlowerContX, AutoConstants.launchToFlowerContY, 0);
+    public static Pose allianceDepartPose = new Pose(AutoConstants.launchX, AutoConstants.launchY, Math.toRadians(AutoConstants.allianceDepartHeading));
+    public static Pose allianceIntakePose = new Pose(AutoConstants.allianceIntakeX, AutoConstants.allianceIntakeY, Math.toRadians(AutoConstants.allianceIntakeHeading));
+    public static Pose allianceIntakeControl = new Pose(AutoConstants.allianceIntakeContX, AutoConstants.allianceIntakeContY, 0);
 
-    public static Pose loadingZoneParkPose = new Pose(AutoConstants.loadingZoneParkX, AutoConstants.loadingZoneParkY, Math.toRadians(AutoConstants.loadingZoneParkHeading));
-    public static Pose flowerToParkControl1 = new Pose(AutoConstants.flowerToParkCont1X, AutoConstants.flowerToParkCont1Y, 0);
-    public static Pose flowerToParkControl2 = new Pose(AutoConstants.flowerToParkCont2X, AutoConstants.flowerToParkCont2Y, 0);
+    public static Pose parkPose = new Pose(AutoConstants.parkX, AutoConstants.parkY, Math.toRadians(AutoConstants.parkHeading));
+    public static Pose parkControl = new Pose(AutoConstants.parkContX, AutoConstants.parkContY, 0);
 
     public static double mirrorX(double x, String color) {
         return color.equals("BLUE") ? 141.5 - x : x;

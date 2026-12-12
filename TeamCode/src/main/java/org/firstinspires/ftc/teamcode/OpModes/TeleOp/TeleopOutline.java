@@ -43,7 +43,7 @@ public class TeleopOutline extends LinearOpMode {
                 new TurretCommand(robot, Turret.TurretState.FORWARD)
         );
 
-        driver.getGamepadButton(GamepadKeys.Button.DPAD_LEFT).whenPressed(
+        driver.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT).whenPressed(
                 new InstantCommand(robot::resetPosition)
         );
 
@@ -54,10 +54,10 @@ public class TeleopOutline extends LinearOpMode {
                 new IntakeCommand(robot, Intake.IntakeStates.OFF)
         );
 
-        operator.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(
+        driver.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(
                 new IntakeCommand(robot, Intake.IntakeStates.ON)
         );
-        operator.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenReleased(
+        driver.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenReleased(
                 new IntakeCommand(robot, Intake.IntakeStates.OFF)
         );
 
@@ -74,7 +74,7 @@ public class TeleopOutline extends LinearOpMode {
 
         operator.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
                 new ParallelCommandGroup(
-                        new ShooterCommand(robot, Shooter.ShooterStates.NORMAL),
+                        new ShooterCommand(robot, Shooter.ShooterStates.MATH),
                         new TransferCommand(robot)
                 )
         );
@@ -85,8 +85,7 @@ public class TeleopOutline extends LinearOpMode {
         CommandScheduler.getInstance().schedule(
                 new BlockerCommand(robot, Blocker.BlockerState.CLOSED),
                 new TurretCommand(robot, Turret.TurretState.FORWARD),
-                new IntakeCommand(robot, Intake.RampStates.RETRACTED),
-                new TelemetryCommand("Color: ", () -> color)
+                new IntakeCommand(robot, Intake.RampStates.RETRACTED)
         );
 
         waitForStart();
@@ -97,12 +96,22 @@ public class TeleopOutline extends LinearOpMode {
         }
 
         while (opModeIsActive()) {
+//            ManualDrive.driveOrHold(
+//                    robot.follower,
+//                    -gamepad1.left_stick_y,
+//                    -gamepad1.left_stick_x,
+//                    -gamepad1.right_stick_x
+//            );
+//
+
             ManualDrive.driveOrHold(
                     robot.follower,
                     -gamepad1.left_stick_y,
                     -gamepad1.left_stick_x,
                     -gamepad1.right_stick_x
             );
+
+
             robot.update();
         }
 

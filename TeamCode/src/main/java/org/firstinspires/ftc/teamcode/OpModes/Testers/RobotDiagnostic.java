@@ -28,7 +28,7 @@ public class RobotDiagnostic extends LinearOpMode {
                 new RunCommand(() -> robot.intake.setState(DiagnosticConstants.intakeState)),
                 new RunCommand(() -> robot.blocker.setState(DiagnosticConstants.blockerState))
         );
-        
+
 
         if (isStopRequested()){
             robot.stop();

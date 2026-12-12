@@ -5,7 +5,6 @@ import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
@@ -48,7 +47,7 @@ public class AutoOutline extends OpMode {
         robot = new Robot(hardwareMap, telemetry, color, true);
         paths = new AutoPaths(color);
         CommandScheduler.getInstance().schedule(
-                new TelemetryCommand("Initialized: ", () -> "True"),
+                new TelemetryCommand("Initialized", () -> "True"),
                 new BlockerCommand(robot, Blocker.BlockerState.CLOSED),
                 new TurretCommand(robot, Turret.TurretState.FORWARD),
                 new IntakeCommand(robot, Intake.RampStates.RETRACTED)
@@ -56,35 +55,48 @@ public class AutoOutline extends OpMode {
         Telem.update();
 
         autonomous = new SequentialCommandGroup(
-                TelemetryCommand.removeCommand("Initialized: "),
+                TelemetryCommand.removeCommand("Initialized"),
+
                 new TelemetryCommand("Shooting Preloads", () -> ""),
                 shootFour(),
                 TelemetryCommand.removeCommand("Shooting Preloads"),
+
+                new TurretCommand(robot, Turret.TurretState.FORWARD),
+
                 new TelemetryCommand("Intake From Garden", () -> ""),
                 intake(paths.startToGarden()),
                 TelemetryCommand.removeCommand("Intake From Garden"),
-                new TelemetryCommand("Shooting 4", () -> ""),
+
+                new TelemetryCommand("Driving To Launch", () -> ""),
                 new FollowPathCommand(robot.follower, paths.gardenToLaunch()),
+                TelemetryCommand.removeCommand("Driving To Launch"),
+
+                new TelemetryCommand("Shooting Garden", () -> ""),
                 shootFour(),
-                TelemetryCommand.removeCommand("Shooting 4"),
-                new TelemetryCommand("Intake From Flower", () -> ""),
-                intakeFromFlower(paths.launchToFlower()),
-                TelemetryCommand.removeCommand("Intake From Flower"),
-                new TelemetryCommand("Shooting 4", () -> ""),
+                TelemetryCommand.removeCommand("Shooting Garden"),
+
+                new TurretCommand(robot, Turret.TurretState.FORWARD),
+
+                new TelemetryCommand("Intake From Alliance", () -> ""),
+                intake(paths.launchToAlliance()),
+                TelemetryCommand.removeCommand("Intake From Alliance"),
+
+                new TurretCommand(robot, Turret.TurretState.FORWARD),
+
+                new TelemetryCommand("Shooting Alliance", () -> ""),
                 shootFour(),
-                TelemetryCommand.removeCommand("Shooting 4"),
+                TelemetryCommand.removeCommand("Shooting Alliance"),
+
+                new TurretCommand(robot, Turret.TurretState.FORWARD),
+
                 new TelemetryCommand("Parking", () -> ""),
-                new ParallelCommandGroup(
-                        new FollowPathCommand(robot.follower, paths.flowerToPark()),
-                        new SequentialCommandGroup(
-                                new WaitCommand(1000),
-                                new IntakeCommand(robot, Intake.RampStates.RETRACTED)
-                        )
-                )
-
+                new FollowPathCommand(robot.follower, paths.allianceToPark())
         );
+    }
 
-
+    @Override
+    public void init_loop() {
+        Telem.update();
     }
 
     @Override
@@ -104,35 +116,22 @@ public class AutoOutline extends OpMode {
                 new TurretCommand(robot, Turret.TurretState.MATH),
                 new ShooterCommand(robot, Shooter.ShooterStates.NORMAL),
                 new TransferCommand(robot),
-                new WaitCommand(500),
+                new WaitCommand(AutoConstants.shootingWaitMS),
                 new TransferCancelCommand(robot)
+                
         );
     }
 
-    public ParallelCommandGroup intake(Path path){
+    public ParallelCommandGroup intake(Path path) {
         return new ParallelCommandGroup(
                 new FollowPathCommand(robot.follower, path),
                 new SequentialCommandGroup(
-                        new WaitCommand(800),
+                        new WaitCommand(AutoConstants.intakeOnWaitMS),
                         new IntakeCommand(robot, Intake.IntakeStates.ON),
                         new WaitUntilCommand(() -> !robot.follower.isBusy()),
-                        new WaitCommand(600),
+                        new WaitCommand(AutoConstants.intakeWaitMS),
                         new IntakeCommand(robot, Intake.IntakeStates.OFF)
 
-                )
-        );
-    }
-
-    public ParallelCommandGroup intakeFromFlower(Path path){
-        return new ParallelCommandGroup(
-                new FollowPathCommand(robot.follower, path),
-                new SequentialCommandGroup(
-                        new WaitCommand(800),
-                        new IntakeCommand(robot, Intake.IntakeStates.ON),
-                        new IntakeCommand(robot, Intake.RampStates.DEPLOYED),
-                        new WaitUntilCommand(() -> !robot.follower.isBusy()),
-                        new WaitCommand(600),
-                        new IntakeCommand(robot, Intake.IntakeStates.OFF)
                 )
         );
     }
@@ -143,35 +142,28 @@ public class AutoOutline extends OpMode {
         PoseFactory poseFactory = PoseFactory.degrees();
 
         Pose startPose;
-        Pose gardenPollenPose;
-        Pose hiveLaunchPose;
-        Pose gardenToLaunchControl1;
-        Pose gardenToLaunchControl2;
-        Pose launchTurnStart;
-        Pose launchTurnEnd;
-        Pose launchDepartPose;
-        Pose flowerPose;
-        Pose launchToFlowerControl;
-        Pose loadingZoneParkPose;
-        Pose flowerToParkControl1;
-        Pose flowerToParkControl2;
+        Pose gardenPose;
+        Pose launchPose;
+        Pose gardenToLaunchControl;
+        Pose allianceDepartPose;
+        Pose allianceIntakePose;
+        Pose allianceIntakeControl;
+        Pose parkPose;
+        Pose parkControl;
 
         public AutoPaths(String color) {
             startPose = pose(AutoPoseData.startPose, color);
-            gardenPollenPose = pose(AutoPoseData.gardenPollenPose, color);
-            hiveLaunchPose = pose(AutoPoseData.hiveLaunchPose, color);
-            gardenToLaunchControl1 = pose(AutoPoseData.gardenToLaunchControl1, color);
-            gardenToLaunchControl2 = pose(AutoPoseData.gardenToLaunchControl2, color);
-            launchTurnStart = pose(AutoPoseData.launchTurnStart, color);
-            launchTurnEnd = pose(AutoPoseData.launchTurnEnd, color);
+            gardenPose = pose(AutoPoseData.gardenPose, color);
 
-            launchDepartPose = pose(AutoPoseData.launchDepartPose, color);
-            flowerPose = pose(AutoPoseData.flowerPose, color);
-            launchToFlowerControl = pose(AutoPoseData.launchToFlowerControl, color);
+            launchPose = pose(AutoPoseData.launchPose, color);
+            gardenToLaunchControl = pose(AutoPoseData.gardenToLaunchControl, color);
 
-            loadingZoneParkPose = pose(AutoPoseData.loadingZoneParkPose, color);
-            flowerToParkControl1 = pose(AutoPoseData.flowerToParkControl1, color);
-            flowerToParkControl2 = pose(AutoPoseData.flowerToParkControl2, color);
+            allianceDepartPose = pose(AutoPoseData.allianceDepartPose, color);
+            allianceIntakePose = pose(AutoPoseData.allianceIntakePose, color);
+            allianceIntakeControl = pose(AutoPoseData.allianceIntakeControl, color);
+
+            parkPose = pose(AutoPoseData.parkPose, color);
+            parkControl = pose(AutoPoseData.parkControl, color);
 
             robot.follower.setPose(startPose);
         }
@@ -184,23 +176,19 @@ public class AutoOutline extends OpMode {
         }
 
         public Path startToGarden() {
-            Path p = Paths.line(startPose, gardenPollenPose).linear(startPose, gardenPollenPose);
-
-            return p;
+            return Paths.line(startPose, gardenPose).linear(startPose, gardenPose);
         }
+
         public Path gardenToLaunch() {
-            return Paths.curve(gardenPollenPose, gardenToLaunchControl1, gardenToLaunchControl2, hiveLaunchPose)
-                    .heading(Interpolator.piecewise()
-                            .until(AutoConstants.launchTurnSplit, Interpolator.linear(launchTurnStart, launchTurnEnd))
-                            .until(1.0, Interpolator.tangent));
+            return Paths.curve(gardenPose, gardenToLaunchControl, launchPose).tangent();
         }
 
-        public Path launchToFlower() {
-            return Paths.curve(launchDepartPose, launchToFlowerControl, flowerPose).linear(launchDepartPose, flowerPose);
+        public Path launchToAlliance() {
+            return Paths.curve(allianceDepartPose, allianceIntakeControl, allianceIntakePose).linear(allianceDepartPose, allianceIntakePose);
         }
 
-        public Path flowerToPark() {
-            return Paths.curve(flowerPose, flowerToParkControl1, flowerToParkControl2, loadingZoneParkPose).reverseTangent();
+        public Path allianceToPark() {
+            return Paths.curve(allianceIntakePose, parkControl, parkPose).reverseTangent();
         }
     }
 
