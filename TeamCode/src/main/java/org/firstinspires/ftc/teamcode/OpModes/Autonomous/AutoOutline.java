@@ -29,6 +29,7 @@ import org.firstinspires.ftc.teamcode.Utils.AutoUtils.AutoConstants;
 import org.firstinspires.ftc.teamcode.Utils.AutoUtils.AutoPoseData;
 import org.firstinspires.ftc.teamcode.Utils.Constants.BotConstants;
 import org.firstinspires.ftc.teamcode.Utils.Telem;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class AutoOutline extends OpMode {
 
@@ -52,7 +53,6 @@ public class AutoOutline extends OpMode {
                 new TurretCommand(robot, Turret.TurretState.FORWARD),
                 new IntakeCommand(robot, Intake.RampStates.RETRACTED)
         );
-        Telem.update();
 
         autonomous = new SequentialCommandGroup(
                 TelemetryCommand.removeCommand("Initialized"),
@@ -61,10 +61,11 @@ public class AutoOutline extends OpMode {
                 shootFour(),
                 TelemetryCommand.removeCommand("Shooting Preloads"),
 
-                new TurretCommand(robot, Turret.TurretState.FORWARD),
+
 
                 new TelemetryCommand("Intake From Garden", () -> ""),
                 intake(paths.startToGarden()),
+                new TurretCommand(robot, Turret.TurretState.FORWARD),
                 TelemetryCommand.removeCommand("Intake From Garden"),
 
                 new TelemetryCommand("Driving To Launch", () -> ""),
@@ -75,22 +76,26 @@ public class AutoOutline extends OpMode {
                 shootFour(),
                 TelemetryCommand.removeCommand("Shooting Garden"),
 
-                new TurretCommand(robot, Turret.TurretState.FORWARD),
+
 
                 new TelemetryCommand("Intake From Alliance", () -> ""),
+                new TurretCommand(robot, Turret.TurretState.FORWARD),
                 intake(paths.launchToAlliance()),
+
                 TelemetryCommand.removeCommand("Intake From Alliance"),
 
-                new TurretCommand(robot, Turret.TurretState.FORWARD),
 
                 new TelemetryCommand("Shooting Alliance", () -> ""),
                 shootFour(),
                 TelemetryCommand.removeCommand("Shooting Alliance"),
 
-                new TurretCommand(robot, Turret.TurretState.FORWARD),
-
                 new TelemetryCommand("Parking", () -> ""),
-                new FollowPathCommand(robot.follower, paths.allianceToPark())
+                new ParallelCommandGroup(
+                        new TurretCommand(robot, Turret.TurretState.FORWARD),
+                        new FollowPathCommand(robot.follower, paths.allianceToPark())
+                )
+
+
         );
     }
 
@@ -114,11 +119,11 @@ public class AutoOutline extends OpMode {
     public SequentialCommandGroup shootFour(){
         return new SequentialCommandGroup(
                 new TurretCommand(robot, Turret.TurretState.MATH),
-                new ShooterCommand(robot, Shooter.ShooterStates.NORMAL),
+                new ShooterCommand(robot, Shooter.ShooterStates.MATH),
                 new TransferCommand(robot),
                 new WaitCommand(AutoConstants.shootingWaitMS),
                 new TransferCancelCommand(robot)
-                
+
         );
     }
 
@@ -176,7 +181,9 @@ public class AutoOutline extends OpMode {
         }
 
         public Path startToGarden() {
-            return Paths.line(startPose, gardenPose).linear(startPose, gardenPose);
+            return Paths.line(startPose, gardenPose).linear(startPose, gardenPose).with(
+                    Constants.foresightConfig.maxDecelerationConstraint.at(AutoConstants.intakeGardenDecelRate)
+            );
         }
 
         public Path gardenToLaunch() {

@@ -9,15 +9,15 @@ public class AutoConstants {
     public static double startY = 8.0238;
     public static double startHeading = 180;
 
-    public static double gardenX = 13.7144;
-    public static double gardenY = 7.9152;
+    public static double gardenX = 10.6149;
+    public static double gardenY = 7.5891;
     public static double gardenHeading = 180;
 
-    public static double launchX = 42.7017;
-    public static double launchY = 120.7395;
-    public static double launchHeading = 52.0933;
-    public static double gardenToLaunchContX = 16.1755;
-    public static double gardenToLaunchContY = 86.6732;
+    public static double launchX = 40.8678;
+    public static double launchY = 120.622;
+    public static double launchHeading = 86.1003;
+    public static double gardenToLaunchContX = 34.0026;
+    public static double gardenToLaunchContY = 19.9123;
 
     public static double allianceDepartHeading = 100;
     public static double allianceIntakeX = 29.7883;
@@ -32,7 +32,9 @@ public class AutoConstants {
     public static double parkContX = 25.0157;
     public static double parkContY = 105.6894;
 
-    public static int intakeWaitMS = 2000;
+    public static int intakeWaitMS = 700;
     public static int intakeOnWaitMS = 800;
-    public static int shootingWaitMS = 1000;
+    public static int shootingWaitMS = 1300;
+
+    public static double intakeGardenDecelRate = 40.0;
 }

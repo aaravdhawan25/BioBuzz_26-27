@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Robot;
 
 import com.pedropathing.api.PoseFactory;
+import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.lynx.LynxModule;
@@ -86,6 +87,44 @@ public class Robot {
         CommandScheduler.getInstance().registerSubsystem(intake, shooter, blocker, turret);
     }
 
+    public Robot(HardwareMap map, Telemetry tel){
+
+        hubs = map.getAll(LynxModule.class);
+        for(LynxModule hub : hubs){
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
+        }
+
+        this.intakeMotor = map.get(DcMotorEx.class, HardwareMapNames.intakeMotorConfig);
+        this.blockerServo = map.get(Servo.class, HardwareMapNames.blockerServoConfig);
+        this.transferMotor = map.get(DcMotorEx.class, HardwareMapNames.transferMotorConfig);
+        this.shooterMotor = map.get(DcMotorEx.class, HardwareMapNames.shooterMotorConfig);
+        this.shooterMotor2 = map.get(DcMotorEx.class, HardwareMapNames.shooterMotor2Config);
+        this.linearServo = map.get(Servo.class, HardwareMapNames.slidingTurretConfig);
+        this.turretServoOne = map.get(Servo.class, HardwareMapNames.turretServo1Config);
+        turretServoOne.setDirection(Servo.Direction.REVERSE);
+        this.turretServoTwo = map.get(Servo.class, HardwareMapNames.turretServo2Config);
+        turretServoTwo.setDirection(Servo.Direction.REVERSE);
+        this.intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        this.shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        this.shooterMotor2.setDirection(DcMotorSimple.Direction.FORWARD);
+        shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        shooterMotor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        intake = new Intake(intakeMotor, transferMotor, flowerRamp);
+        shooter = new Shooter(shooterMotor, shooterMotor2);
+        blocker = new Blocker(linearServo, blockerServo);
+        turret = new Turret(turretServoOne, turretServoTwo);
+        follower = Constants.create(map);
+
+        if (!isAuto) {
+            follower.setPose(currentPose != null ? currentPose : startPose(color));
+        }
+
+        Telem.init(tel);
+        CommandScheduler.getInstance().reset();
+        CommandScheduler.getInstance().registerSubsystem(intake, shooter, blocker, turret);
+    }
+
     public void update(){
         CommandScheduler.getInstance().run();
         follower.update();
@@ -121,9 +160,10 @@ public class Robot {
 
     public void resetPosition(){
         follower.setPose(PoseFactory.degrees().of(
-                0,
-                0,
+                70.75,
+                70.75,
                 180));
+        follower.manual(new DrivePowers(0, 0, 0));
     }
     public static double getDistanceFromGoal(Pose pose){
         Pose goalPose = Robot.getGoalPose();

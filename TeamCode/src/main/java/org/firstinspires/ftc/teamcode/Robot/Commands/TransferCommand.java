@@ -22,7 +22,7 @@ public class TransferCommand extends SequentialCommandGroup {
                         new WaitCommand(2000)
                 ),
                 new BlockerCommand(robot, Blocker.BlockerState.OPEN),
-                new WaitCommand(200),
+                new WaitCommand(400),
                 new IntakeCommand(robot, Intake.IntakeStates.ON)
         );
     }

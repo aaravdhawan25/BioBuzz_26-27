@@ -87,7 +87,7 @@ public class Shooter implements Subsystem {
     }
 
     public double getRpm(double x){
-        return 11.08557*x+2500;
+        return 11.08557*x+2580;
     }
 
     public double getCurrentRPM(){

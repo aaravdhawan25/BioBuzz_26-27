@@ -14,8 +14,9 @@ public class Telem {
     public static MultipleTelemetry telemetry;
 
     public static void init(Telemetry tel){
+        tel.setCaptionValueSeparator(": ");
         telemetry = new MultipleTelemetry(FtcDashboard.getInstance().getTelemetry(), tel);
-        TelemetryCommand.lines.clear();   // fresh each OpMode
+        TelemetryCommand.lines.clear();
     }
 
     public static void update(){

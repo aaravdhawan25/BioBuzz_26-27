@@ -12,6 +12,6 @@ public class BlockerConstants {
 
     public static double realBlockerOpen = 0.35;
 
-    public static double blockerOpen = 0.55;
+    public static double blockerOpen = 0.7;
 
 }

@@ -82,6 +82,16 @@ public class TeleopOutline extends LinearOpMode {
                 new TransferCancelCommand(robot)
         );
 
+        operator.getGamepadButton(GamepadKeys.Button.X).whenPressed(
+                new ParallelCommandGroup(
+                        new ShooterCommand(robot, Shooter.ShooterStates.NORMAL),
+                        new TransferCommand(robot)
+                )
+        );
+        operator.getGamepadButton(GamepadKeys.Button.X).whenReleased(
+                new TransferCancelCommand(robot)
+        );
+
         CommandScheduler.getInstance().schedule(
                 new BlockerCommand(robot, Blocker.BlockerState.CLOSED),
                 new TurretCommand(robot, Turret.TurretState.FORWARD),
