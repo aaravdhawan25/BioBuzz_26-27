@@ -1,9 +1,5 @@
 package org.firstinspires.ftc.teamcode.Robot.Subsystems;
 
-import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.lastPower;
-import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.targetRPM;
-
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -24,6 +20,8 @@ public class Shooter implements Subsystem {
     private ShooterStates shooterState = ShooterStates.OFF;
     public static CompressionStates compressionState = CompressionStates.POLLEN;
 
+    private double targetRPM = 0;
+    private double lastPower = Double.NaN;
     private double voltage = ShooterConstants.nominalVoltage;
 
     public Shooter(DcMotorEx shooterMotor, DcMotorEx shooterMotor2, VoltageSensor voltageSensor){
@@ -77,7 +75,9 @@ public class Shooter implements Subsystem {
         if (error > ShooterConstants.bangBandRPM) return 1;
         if (error < -ShooterConstants.coastBandRPM) return 0;
 
-        return ShooterConstants.kF * targetRPM * (ShooterConstants.nominalVoltage / getVoltage())
+        double kF = ShooterConstants.kFT / ShooterConstants.maxCompensationRPM;
+
+        return kF * targetRPM * (ShooterConstants.nominalVoltage / getVoltage())
                 + ShooterConstants.kP * error;
     }
 
