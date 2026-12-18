@@ -1,9 +1,5 @@
 package org.firstinspires.ftc.teamcode.OpModes.Testers;
 
-import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.kD;
-import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.kF;
-import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.kI;
-import static org.firstinspires.ftc.teamcode.Utils.Constants.ShooterConstants.kP;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
@@ -52,7 +48,7 @@ public class ShooterTester extends LinearOpMode {
     }
 
     public double toRPM(double tps){
-        return tps * 60.0 / ShooterConstants.TICKS_PER_REV;
+        return tps * 60.0 / ShooterConstants.ticksPerRev;
     }
 
     public void setShooterPower(double rpm){

@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -31,6 +32,7 @@ import java.util.List;
 
 public class Robot {
     public List<LynxModule> hubs;
+    VoltageSensor voltageSensor;
     public Intake intake;
     public Shooter shooter;
     public Turret turret;
@@ -46,7 +48,11 @@ public class Robot {
     public static boolean isRed;
     public static Pose currentPose = null;
 
+
+
     public Robot(HardwareMap map, Telemetry tel, String color, boolean isAuto){
+
+        initRobot(map);
 
         hubs = map.getAll(LynxModule.class);
         for(LynxModule hub : hubs){
@@ -56,24 +62,10 @@ public class Robot {
         this.color = color;
         this.isAuto = isAuto;
         this.isRed = color.equals("RED");
-        this.intakeMotor = map.get(DcMotorEx.class, HardwareMapNames.intakeMotorConfig);
-        this.blockerServo = map.get(Servo.class, HardwareMapNames.blockerServoConfig);
-        this.transferMotor = map.get(DcMotorEx.class, HardwareMapNames.transferMotorConfig);
-        this.shooterMotor = map.get(DcMotorEx.class, HardwareMapNames.shooterMotorConfig);
-        this.shooterMotor2 = map.get(DcMotorEx.class, HardwareMapNames.shooterMotor2Config);
-        this.linearServo = map.get(Servo.class, HardwareMapNames.slidingTurretConfig);
-        this.turretServoOne = map.get(Servo.class, HardwareMapNames.turretServo1Config);
-        turretServoOne.setDirection(Servo.Direction.REVERSE);
-        this.turretServoTwo = map.get(Servo.class, HardwareMapNames.turretServo2Config);
-        turretServoTwo.setDirection(Servo.Direction.REVERSE);
-        this.intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        this.shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        this.shooterMotor2.setDirection(DcMotorSimple.Direction.FORWARD);
-        shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        shooterMotor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
 
         intake = new Intake(intakeMotor, transferMotor, flowerRamp);
-        shooter = new Shooter(shooterMotor, shooterMotor2);
+        shooter = new Shooter(shooterMotor, shooterMotor2, voltageSensor);
         blocker = new Blocker(linearServo, blockerServo);
         turret = new Turret(turretServoOne, turretServoTwo);
         follower = Constants.create(map);
@@ -89,29 +81,15 @@ public class Robot {
 
     public Robot(HardwareMap map, Telemetry tel){
 
+        initRobot(map);
+
         hubs = map.getAll(LynxModule.class);
         for(LynxModule hub : hubs){
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
         }
 
-        this.intakeMotor = map.get(DcMotorEx.class, HardwareMapNames.intakeMotorConfig);
-        this.blockerServo = map.get(Servo.class, HardwareMapNames.blockerServoConfig);
-        this.transferMotor = map.get(DcMotorEx.class, HardwareMapNames.transferMotorConfig);
-        this.shooterMotor = map.get(DcMotorEx.class, HardwareMapNames.shooterMotorConfig);
-        this.shooterMotor2 = map.get(DcMotorEx.class, HardwareMapNames.shooterMotor2Config);
-        this.linearServo = map.get(Servo.class, HardwareMapNames.slidingTurretConfig);
-        this.turretServoOne = map.get(Servo.class, HardwareMapNames.turretServo1Config);
-        turretServoOne.setDirection(Servo.Direction.REVERSE);
-        this.turretServoTwo = map.get(Servo.class, HardwareMapNames.turretServo2Config);
-        turretServoTwo.setDirection(Servo.Direction.REVERSE);
-        this.intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        this.shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        this.shooterMotor2.setDirection(DcMotorSimple.Direction.FORWARD);
-        shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        shooterMotor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
         intake = new Intake(intakeMotor, transferMotor, flowerRamp);
-        shooter = new Shooter(shooterMotor, shooterMotor2);
+        shooter = new Shooter(shooterMotor, shooterMotor2, voltageSensor);
         blocker = new Blocker(linearServo, blockerServo);
         turret = new Turret(turretServoOne, turretServoTwo);
         follower = Constants.create(map);
@@ -124,6 +102,33 @@ public class Robot {
         CommandScheduler.getInstance().reset();
         CommandScheduler.getInstance().registerSubsystem(intake, shooter, blocker, turret);
     }
+
+    private void initRobot(HardwareMap map){
+
+        this.voltageSensor = map.voltageSensor.iterator().next();
+        this.intakeMotor = map.get(DcMotorEx.class, HardwareMapNames.intakeMotorConfig);
+        this.blockerServo = map.get(Servo.class, HardwareMapNames.blockerServoConfig);
+        this.transferMotor = map.get(DcMotorEx.class, HardwareMapNames.transferMotorConfig);
+        this.shooterMotor = map.get(DcMotorEx.class, HardwareMapNames.shooterMotorConfig);
+        this.shooterMotor2 = map.get(DcMotorEx.class, HardwareMapNames.shooterMotor2Config);
+        this.linearServo = map.get(Servo.class, HardwareMapNames.slidingTurretConfig);
+        this.turretServoOne = map.get(Servo.class, HardwareMapNames.turretServo1Config);
+        this.turretServoTwo = map.get(Servo.class, HardwareMapNames.turretServo2Config);
+
+        turretServoTwo.setDirection(Servo.Direction.REVERSE);
+        turretServoOne.setDirection(Servo.Direction.REVERSE);
+        intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooterMotor2.setDirection(DcMotorSimple.Direction.FORWARD);
+        shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        shooterMotor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        shooterMotor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+
+    }
+
 
     public void update(){
         CommandScheduler.getInstance().run();
