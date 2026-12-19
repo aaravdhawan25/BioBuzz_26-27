@@ -100,6 +100,7 @@ public class Robot {
         shooter = new Shooter(shooterMotor, shooterMotor2, voltageSensor);
         blocker = new Blocker(linearServo, blockerServo);
         turret = new Turret(turretServoOne, turretServoTwo);
+        limelight = new LimelightCamera(limelight3A, limelightSwitch, "RED");
         follower = Constants.create(map);
 
         if (!isAuto) {
@@ -222,8 +223,10 @@ public class Robot {
                 + TurretConstants.turretXSecondOFFSET * Math.cos(heading)
                 - TurretConstants.turretYSecondOFFSET * Math.sin(heading);
         double turretY = (Blocker.getState() == Blocker.BlockerState.OPEN) ? (cur.y()
+                + TurretConstants.turretXOFFSET * Math.sin(heading)
+                + TurretConstants.turretYOFFSET * Math.cos(heading)) : cur.y()
                 + TurretConstants.turretXSecondOFFSET * Math.sin(heading)
-                + TurretConstants.turretYSecondOFFSET * Math.cos(heading)): cur.y();
+                + TurretConstants.turretYSecondOFFSET * Math.cos(heading);
 
         return new Pose(turretX, turretY, heading);
     }
