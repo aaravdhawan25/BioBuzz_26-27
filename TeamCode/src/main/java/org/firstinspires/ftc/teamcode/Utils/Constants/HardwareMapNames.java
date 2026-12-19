@@ -17,6 +17,9 @@ public class HardwareMapNames {
     public static String flowerRampConfig = "flowerRamp";
 //    public static String shooterSensorConfig = "shooterSensor";
 
+    public static String limelightSwitchConfig = "limelightServo";
+    public static String limelightConfig = "limelight";
+
 
 
 }

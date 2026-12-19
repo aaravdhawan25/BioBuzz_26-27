@@ -118,7 +118,7 @@ public class AutoOutline extends OpMode {
 
     public SequentialCommandGroup shootFour(){
         return new SequentialCommandGroup(
-                new TurretCommand(robot, Turret.TurretState.MATH),
+                new TurretCommand(robot, Turret.TurretState.MATH_CAMERA),
                 new ShooterCommand(robot, Shooter.ShooterStates.MATH),
                 new TransferCommand(robot),
                 new WaitCommand(AutoConstants.shootingWaitMS),

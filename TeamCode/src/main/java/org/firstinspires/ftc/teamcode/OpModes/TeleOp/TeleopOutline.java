@@ -11,6 +11,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 import org.firstinspires.ftc.teamcode.Robot.Commands.BlockerCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.IntakeCommand;
+import org.firstinspires.ftc.teamcode.Robot.Commands.LimelightCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.ShooterCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.TelemetryCommand;
 import org.firstinspires.ftc.teamcode.Robot.Commands.TransferCancelCommand;
@@ -19,6 +20,7 @@ import org.firstinspires.ftc.teamcode.Robot.Commands.TurretCommand;
 import org.firstinspires.ftc.teamcode.Robot.Robot;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Blocker;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Intake;
+import org.firstinspires.ftc.teamcode.Robot.Subsystems.LimelightCamera;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Turret;
 
@@ -37,10 +39,18 @@ public class TeleopOutline extends LinearOpMode {
         GamepadEx operator = new GamepadEx(gamepad2);
 
         driver.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(
-                new TurretCommand(robot, Turret.TurretState.MATH)
+
+                new ParallelCommandGroup(
+                        new TurretCommand(robot, Turret.TurretState.MATH_CAMERA),
+                        new LimelightCommand(robot, LimelightCamera.LimelightState.HIVE)
+                )
+
         );
         driver.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenReleased(
-                new TurretCommand(robot, Turret.TurretState.FORWARD)
+                new ParallelCommandGroup(
+                        new TurretCommand(robot, Turret.TurretState.FORWARD),
+                        new LimelightCommand(robot, LimelightCamera.LimelightState.ELEMENT)
+                )
         );
 
         driver.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT).whenPressed(

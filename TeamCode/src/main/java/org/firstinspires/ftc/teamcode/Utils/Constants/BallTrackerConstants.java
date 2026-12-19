@@ -15,7 +15,7 @@ public class BallTrackerConstants {
     public static double vfovDeg = 42.0;
     public static double fovMarginDeg = 4.0;
 
-    public static double minConfidence = 0.44;
+    public static double minConfidence = 0.3;
     public static long maxStalenessMs = 120;
 
     public static double lockGateDeg = 12.0;

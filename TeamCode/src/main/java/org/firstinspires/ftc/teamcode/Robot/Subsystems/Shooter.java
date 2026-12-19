@@ -13,9 +13,9 @@ import org.firstinspires.ftc.teamcode.Utils.Telem;
 
 public class Shooter implements Subsystem {
 
-    private final DcMotorEx shooterMotor, shooterMotor2;
-    private final VoltageSensor voltageSensor;
-    private final ElapsedTime voltageTimer = new ElapsedTime();
+    private DcMotorEx shooterMotor, shooterMotor2;
+    private VoltageSensor voltageSensor;
+    private ElapsedTime voltageTimer = new ElapsedTime();
 
     private ShooterStates shooterState = ShooterStates.OFF;
     public static CompressionStates compressionState = CompressionStates.POLLEN;

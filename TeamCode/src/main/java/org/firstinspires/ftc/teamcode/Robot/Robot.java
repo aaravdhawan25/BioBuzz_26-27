@@ -4,6 +4,7 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -17,6 +18,7 @@ import com.seattlesolvers.solverslib.command.CommandScheduler;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Blocker;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Intake;
+import org.firstinspires.ftc.teamcode.Robot.Subsystems.LimelightCamera;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Turret;
 import org.firstinspires.ftc.teamcode.Utils.AutoUtils.AutoConstants;
@@ -35,6 +37,8 @@ public class Robot {
     VoltageSensor voltageSensor;
     public Intake intake;
     public Shooter shooter;
+
+    public static LimelightCamera limelight;
     public Turret turret;
     public Follower follower;
     public Blocker blocker;
@@ -44,7 +48,10 @@ public class Robot {
     Servo linearServo, blockerServo;
     Servo turretServoOne, turretServoTwo;
     String color;
-    boolean isAuto;
+
+    Servo limelightSwitch;
+    Limelight3A limelight3A;
+    public static boolean isAuto;
     public static boolean isRed;
     public static Pose currentPose = null;
 
@@ -68,6 +75,7 @@ public class Robot {
         shooter = new Shooter(shooterMotor, shooterMotor2, voltageSensor);
         blocker = new Blocker(linearServo, blockerServo);
         turret = new Turret(turretServoOne, turretServoTwo);
+        limelight = new LimelightCamera(limelight3A, limelightSwitch, color);
         follower = Constants.create(map);
 
         if (!isAuto) {
@@ -114,6 +122,8 @@ public class Robot {
         this.linearServo = map.get(Servo.class, HardwareMapNames.slidingTurretConfig);
         this.turretServoOne = map.get(Servo.class, HardwareMapNames.turretServo1Config);
         this.turretServoTwo = map.get(Servo.class, HardwareMapNames.turretServo2Config);
+        this.limelightSwitch = map.get(Servo.class, HardwareMapNames.limelightSwitchConfig);
+        this.limelight3A = map.get(Limelight3A.class, HardwareMapNames.limelightConfig);
 
         turretServoTwo.setDirection(Servo.Direction.REVERSE);
         turretServoOne.setDirection(Servo.Direction.REVERSE);
@@ -216,6 +226,10 @@ public class Robot {
                 + TurretConstants.turretYSecondOFFSET * Math.cos(heading)): cur.y();
 
         return new Pose(turretX, turretY, heading);
+    }
+
+    public static LimelightCamera.TagTarget getTargetTag(){
+        return limelight.getTarget();
     }
 
 }
