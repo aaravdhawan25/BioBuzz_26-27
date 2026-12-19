@@ -84,7 +84,7 @@ public class Robot {
 
         Telem.init(tel);
         CommandScheduler.getInstance().reset();
-        CommandScheduler.getInstance().registerSubsystem(intake, shooter, blocker, turret);
+        CommandScheduler.getInstance().registerSubsystem(intake, shooter, blocker, turret, limelight);
     }
 
     public Robot(HardwareMap map, Telemetry tel){
@@ -108,7 +108,7 @@ public class Robot {
 
         Telem.init(tel);
         CommandScheduler.getInstance().reset();
-        CommandScheduler.getInstance().registerSubsystem(intake, shooter, blocker, turret);
+        CommandScheduler.getInstance().registerSubsystem(intake, shooter, blocker, turret, limelight);
     }
 
     private void initRobot(HardwareMap map){
@@ -229,6 +229,9 @@ public class Robot {
     }
 
     public static LimelightCamera.TagTarget getTargetTag(){
+        if (limelight == null){
+            return null;
+        }
         return limelight.getTarget();
     }
 

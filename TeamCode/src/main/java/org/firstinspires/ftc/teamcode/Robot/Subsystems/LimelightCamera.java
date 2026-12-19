@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.Robot.Subsystems;
 
-import android.graphics.Color;
-
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
@@ -198,7 +196,7 @@ public class LimelightCamera implements Subsystem {
     }
 
     private double getHeading(double[] data, double turret){
-        double odometryHeading = Robot.currentPose.heading();
+        double odometryHeading = Robot.getCurrentPosition().heading();
         double cameraHeading = angleWrap(Math.toRadians(data[LimelightConstants.cameraYawIndex]) - turret
                 - Math.toRadians(LimelightConstants.camYawOffsetDeg));
 
@@ -257,11 +255,11 @@ public class LimelightCamera implements Subsystem {
     }
 
     private double getTurretOffsetX(){
-        return Robot.getTurretPosition(Robot.currentPose).x() - Robot.currentPose.x();
+        return Robot.getTurretPosition(Robot.getCurrentPosition()).x() - Robot.getCurrentPosition().x();
     }
 
     private double getTurretOffsetY(){
-        return Robot.getTurretPosition(Robot.currentPose).y() - Robot.currentPose.y();
+        return Robot.getTurretPosition(Robot.getCurrentPosition()).y() - Robot.getCurrentPosition().y();
     }
 
     private double angleWrap(double angle){
